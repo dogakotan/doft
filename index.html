@@ -1,0 +1,869 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>doft. | İzmir'de sosyal medya ve web stüdyosu</title>
+<meta name="description" content="Doft Studio: İzmir merkezli, her sektörden işletme için sosyal medya yönetimi, içerik üretimi, marka kimliği ve web tasarımı.">
+<meta property="og:title" content="doft. | işletmeler için dijital destek">
+<meta property="og:description" content="Siz işinize odaklanın, Instagram'ınızı ve web sitenizi biz düzenli tutalım. Ücretsiz analizle başlayın.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wearedoft.com/">
+<meta name="theme-color" content="#F7F5F0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://wearedoft.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F5F0; --bg-2:#EFECE4; --ink:#2B2B2B; --ink-2:#5E5B55; --ink-3:#8C887F; --line:#DCD8CE;
+    --accent:#F5C518; --card:#FFFFFF; --dark-2:#363532;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  a{color:inherit}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+
+  /* highlighter that draws itself */
+  .hl{background-image:linear-gradient(var(--accent),var(--accent));background-repeat:no-repeat;background-position:0 88%;background-size:0% 42%;transition:background-size .9s var(--ease) .25s;padding:0 .06em}
+  .in .hl,.hl.in{background-size:100% 42%}
+
+  /* reveal on scroll */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+  .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+
+  /* header */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+  header.scrolled{background:rgba(247,245,240,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{font-weight:800;font-size:28px;letter-spacing:-.045em;text-decoration:none;display:inline-flex;align-items:baseline}
+  .logo .dot{color:var(--accent);display:inline-block}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  .nav-links{display:flex;gap:26px;align-items:center}
+  .nav-links a.l{text-decoration:none;font-weight:500;font-size:15px;color:var(--ink-2);position:relative}
+  .nav-links a.l::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+  .nav-links a.l:hover{color:var(--ink)}
+  .nav-links a.l:hover::after{transform:scaleX(1)}
+  .lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;font-size:13px;font-weight:700}
+  .lang button{background:none;border:0;padding:5px 10px;cursor:pointer;font:inherit;color:var(--ink)}
+  .lang button.on{background:var(--ink);color:var(--bg)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--ink);transition:transform .25s var(--ease),background .25s,color .25s;position:relative;overflow:hidden;cursor:pointer;font-family:inherit}
+  .btn .arr{transition:transform .25s var(--ease)}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:hover .arr{transform:translateX(4px)}
+  .btn-dark{background:var(--ink);color:var(--bg)}
+  .btn-dark:hover{background:#000}
+  .btn-ghost{background:transparent;color:var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:var(--bg)}
+  .btn-yellow{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+  .btn-sm{padding:9px 16px;font-size:14px}
+
+  /* hero */
+  .wrap.hero{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:40px;padding-top:110px;padding-bottom:110px;position:relative}
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;z-index:-1;pointer-events:none}
+  .blob.b1{width:420px;height:420px;background:#FBE7A1;right:-80px;top:80px;animation:drift 14s ease-in-out infinite}
+  .blob.b2{width:280px;height:280px;background:#EDE6D3;left:-120px;bottom:40px;animation:drift 18s ease-in-out infinite reverse}
+  @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,30px)}}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-bottom:22px}
+  .pulse{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(245,197,24,.7);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(245,197,24,0)}100%{box-shadow:0 0 0 0 rgba(245,197,24,0)}}
+  h1{font-size:clamp(42px,6.6vw,84px);line-height:1.02;letter-spacing:-.045em;font-weight:800}
+  .rot{display:inline-grid;vertical-align:-.22em;overflow:hidden;height:1.3em;line-height:1.3}
+  .rot span{grid-area:1/1;justify-self:start;transform:translateY(110%);opacity:0;transition:transform .6s var(--ease),opacity .6s;background:linear-gradient(transparent 52%,var(--accent) 52%,var(--accent) 80%,transparent 80%);padding:0 .06em;white-space:nowrap}
+  .rot span.on{transform:none;opacity:1}
+  .rot span.out{transform:translateY(-110%);opacity:0}
+  .hero-text{padding-left:clamp(0px,5vw,64px)}
+  .lead{font-size:clamp(18px,2vw,21px);color:var(--ink-2);max-width:42ch;margin:26px 0 34px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-note{margin-top:22px;font-size:14px;color:var(--ink-3)}
+
+  /* phone mockup */
+  .phone-wrap{position:relative;display:flex;justify-content:center;perspective:1200px}
+  .phone{width:290px;background:var(--ink);border-radius:42px;padding:12px;box-shadow:0 40px 80px -30px rgba(43,43,43,.45);transform:rotate(4deg);animation:float 6s ease-in-out infinite;transition:transform .2s}
+  @keyframes float{0%,100%{translate:0 0}50%{translate:0 -14px}}
+  .screen{background:var(--bg);border-radius:32px;overflow:hidden;height:560px;position:relative;display:flex;flex-direction:column}
+  .ig-feed{flex:1;overflow:hidden;position:relative;display:block;-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-image:linear-gradient(#000 85%,transparent)}
+  .ig-feed .ig-grid{padding-bottom:2px}
+  .ig-feed:hover .ig-grid{animation-play-state:paused}
+  @keyframes feed{to{transform:translateY(-50%)}}
+  .tile.img{background-size:cover;background-position:center top;background-color:var(--bg-2)}
+  .ig-top{padding:30px 16px 10px;display:flex;align-items:center;gap:12px}
+  .ig-av{width:58px;height:58px;border-radius:50%;background:var(--ink);display:grid;place-items:center;color:var(--bg);font-weight:800;font-size:15px;letter-spacing:-.04em;flex-shrink:0;outline:2px solid var(--accent);outline-offset:3px}
+  .ig-av b{color:var(--accent)}
+  .ig-stats{display:flex;gap:14px;font-size:11px;color:var(--ink-2);text-align:center}
+  .ig-stats strong{display:block;font-size:14px;color:var(--ink)}
+  .ig-bio{padding:0 16px 12px;font-size:11.5px;line-height:1.45}
+  .ig-bio strong{font-size:12.5px}
+  .ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+  .tile{aspect-ratio:4/5;display:flex;align-items:flex-end;padding:7px;font-size:9.5px;font-weight:800;line-height:1.15;letter-spacing:-.01em;opacity:0;transform:scale(.6);animation:pop .5s var(--ease) forwards}
+  .tile.t-d{background:var(--ink);color:var(--bg)}
+  .tile.t-y{background:var(--accent);color:var(--ink)}
+  .tile.t-l{background:var(--bg-2);color:var(--ink)}
+  .tile.t-w{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  @keyframes pop{to{opacity:1;transform:none}}
+  .float-card{position:absolute;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 16px 40px -18px rgba(0,0,0,.3);display:flex;align-items:center;gap:10px;white-space:nowrap}
+  .float-card .ic{width:28px;height:28px;border-radius:9px;background:var(--accent);display:grid;place-items:center;font-size:14px}
+  .fc1{left:-10px;top:330px;animation:float 5s ease-in-out infinite .6s}
+  .fc2{right:-16px;bottom:110px;animation:float 5.5s ease-in-out infinite 1.2s}
+
+  .band{background:var(--ink);color:var(--bg);padding:13px 0;overflow:hidden}
+  .band-track{display:flex;width:max-content;animation:scroll 40s linear infinite}
+  .band:hover .band-track{animation-play-state:paused}
+  .band-track span{font-weight:700;font-size:clamp(14px,1.3vw,16px);letter-spacing:.01em;display:inline-flex;align-items:center;gap:28px;padding-right:28px;white-space:nowrap}
+  .band-track span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent)}
+  /* marquee */
+  .marquee{background:var(--ink);color:var(--bg);overflow:hidden;padding:20px 0;margin:10px 0}
+  .marquee-track{display:flex;width:max-content;animation:scroll 32s linear infinite}
+  .marquee span{font-size:clamp(20px,2.6vw,30px);font-weight:800;letter-spacing:-.02em;padding:0 22px;white-space:nowrap;display:inline-flex;align-items:center;gap:44px}
+  .marquee span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--accent)}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  section{padding:110px 0}
+  .kicker{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .kicker::before{content:"";width:24px;height:2px;background:var(--accent)}
+  h2{font-size:clamp(32px,4.8vw,56px);line-height:1.06;letter-spacing:-.04em;font-weight:800;margin-bottom:18px;max-width:18ch}
+  .sub{color:var(--ink-2);max-width:72ch;margin-bottom:52px;font-size:18px}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  .about p{color:var(--ink-2);margin-bottom:16px;font-size:18px}
+  .about p strong{color:var(--ink)}
+  .about-1{grid-template-columns:1fr}
+  .about-1>div{max-width:820px}
+  .about-1 p{font-size:clamp(18px,2vw,21px)}
+  .name-card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:36px;position:relative;overflow:hidden}
+  .eq{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.03em}
+  .eq .op{color:var(--ink-3);font-weight:500}
+  .eq .res{background:var(--ink);color:var(--bg);padding:2px 16px;border-radius:14px}
+  .eq .res b{color:var(--accent)}
+  .name-card p{margin-top:18px;font-size:16px;color:var(--ink-2)}
+  .values{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+  .value{background:var(--bg-2);border-radius:16px;padding:16px}
+  .value strong{display:block;font-size:16px}
+  .value span{font-size:14px;color:var(--ink-2)}
+
+
+  /* instagram strip */
+  .ig-strip{margin-top:36px}
+  .end-screen{min-height:calc(100vh - 72px);min-height:calc(100svh - 72px);display:flex;flex-direction:column}
+  .posts-end{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,5vh,56px) 0}
+  .posts-end .ig-strip{margin-top:0}
+  .about-intro>*{max-width:760px}
+  .about-intro h2{max-width:none;font-size:clamp(30px,3.5vw,48px)}
+  .about-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:clamp(32px,5vw,72px);align-items:center}
+  .about-visual{position:relative;height:clamp(340px,52vh,440px)}
+  .about-visual>*{position:absolute;box-shadow:0 24px 50px -28px rgba(0,0,0,.35)}
+  .av-browser{left:0;top:6%;width:82%;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;animation:avf 7s ease-in-out infinite}
+  .av-bar{display:flex;align-items:center;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--bg)}
+  .av-bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+  .av-bar span{margin-left:10px;flex:1;font-size:11.5px;color:var(--ink-3);background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 12px}
+  .av-page{padding:18px}
+  .av-hero{background:var(--ink);border-radius:14px;padding:22px 20px;display:grid;gap:9px}
+  .av-hero b{display:block;height:10px;border-radius:6px;background:#55534F;width:70%}
+  .av-hero b:nth-child(2){width:48%}
+  .av-hero b.y{background:var(--accent);width:28%;height:22px;border-radius:99px;margin-top:6px}
+  .av-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+  .av-tiles span{height:54px;border-radius:12px;background:var(--bg-2)}
+  .av-tiles span:nth-child(2){background:var(--accent);opacity:.85}
+  .av-post{right:0;bottom:0;width:46%;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;animation:avf 6s ease-in-out -2s infinite}
+  .av-post-h,.av-post-f{display:flex;align-items:center;gap:8px;padding:9px 11px}
+  .av-ava{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--accent);font-size:11px;font-weight:800;display:grid;place-items:center}
+  .av-lines{display:grid;gap:4px;flex:1}.av-lines b,.av-post-f b{display:block;height:6px;border-radius:4px;background:var(--bg-2);width:60%}
+  .av-lines b+b{width:36%}.av-post-f b{width:30%}
+  .av-post img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+  .av-chip{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;white-space:nowrap}
+  .av-chart{right:4%;top:0;animation:avf 5s ease-in-out -1s infinite}
+  .av-chart rect{fill:#CFCAC0}.av-chart rect.y{fill:var(--accent)}
+  .av-pin{left:6%;bottom:8%;animation:avf 6.5s ease-in-out -3s infinite}
+  @keyframes avf{0%,100%{translate:0 0}50%{translate:0 -8px}}
+  .contact-perks{list-style:none;display:grid;grid-template-columns:repeat(2,max-content);gap:10px 28px;margin:-14px 0 30px;font-weight:700;font-size:15px}
+  @media (max-width:600px){.contact-perks{grid-template-columns:1fr}.pstep-top{margin-bottom:16px}.process-cta{padding:20px;justify-content:center;text-align:center}}
+  .contact-perks li{display:flex;align-items:center;gap:8px}
+  .contact-perks li::before{content:"✓";width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--accent);font-size:11px;display:grid;place-items:center}
+  @media (max-width:960px){.about-grid{grid-template-columns:1fr}.about-visual{height:340px;max-width:460px;width:100%;margin:8px auto 0}}
+  .about-intro .intro{font-size:clamp(17px,1.8vw,19px);color:var(--ink-2);margin:10px 0 0;line-height:1.6}
+  .about-intro .intro+.intro{margin-top:14px}
+  .about-intro .intro.sep{margin:26px 0;color:var(--ink);font-weight:700;font-size:clamp(17px,1.35vw,19px);line-height:1.4}
+  .about-intro .intro strong{color:var(--ink)}
+  .about-intro .slogan{margin-top:30px;font-size:clamp(20px,2.2vw,24px)!important}
+  .ig-strip-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;font-size:16px;color:var(--ink-2)}
+  .ig-strip-head strong{color:var(--ink)}
+  .ig-strip-head .btn{white-space:nowrap;flex-shrink:0}
+  .ig-row{display:block;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .ig-row::-webkit-scrollbar{display:none}
+  .ig-row.drag{cursor:grabbing;scroll-snap-type:none}
+  .ig-row-track{display:flex;gap:14px;width:max-content;padding:8px max(20px,calc((100vw - 1100px)/2))}
+  .ig-row-track a{scroll-snap-align:start;flex-shrink:0}
+  .ig-nav{display:flex;gap:8px;align-items:center}
+  .ig-arrow{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:18px;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+  .ig-arrow:hover{background:var(--ink);color:var(--bg)}
+  @media (max-width:700px){.ig-arrow{display:none}}
+  .slogan{margin-top:28px;font-size:clamp(24px,3vw,34px)!important;font-weight:800;letter-spacing:-.02em;color:var(--ink)!important;line-height:1.15}
+  .slogan .dot{color:var(--accent)}
+  .ig-row-track img{width:200px;height:250px;object-fit:cover;border-radius:16px;border:1px solid var(--line);display:block;transition:transform .35s var(--ease)}
+  .ig-row-track img:hover{transform:translateY(-6px) rotate(-1deg)}
+  @media (max-width:700px){.ig-row-track img{width:150px;height:188px}}
+
+  /* services */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .svc{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px;position:relative;overflow:hidden;transition:transform .35s var(--ease),border-color .35s,box-shadow .35s;isolation:isolate}
+  .svc::before{content:"";position:absolute;inset:auto 0 0 0;height:0;background:var(--accent);z-index:-1;transition:height .45s var(--ease)}
+  .svc:hover{transform:translateY(-6px);border-color:var(--ink);box-shadow:0 24px 50px -30px rgba(0,0,0,.35)}
+  .svc:hover::before{height:6px}
+  .svc .num{font-size:13px;font-weight:800;color:var(--ink-3)}
+  .svc .icon{width:52px;height:52px;border-radius:16px;background:var(--bg-2);display:grid;place-items:center;margin:18px 0 20px;transition:background .35s,transform .45s var(--ease)}
+  .svc:hover .icon{background:var(--accent);transform:rotate(-8deg) scale(1.06)}
+  .svc .icon svg{width:26px;height:26px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .svc h3{font-size:21px;letter-spacing:-.02em;margin-bottom:8px}
+  .svc p{color:var(--ink-2);font-size:15.5px}
+
+  .svc-ai{grid-column:1/-1;background:var(--ink);color:var(--bg);border-color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+  .svc-ai p{color:#C9C5BC;max-width:60ch}
+  .svc-ai .soon{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:var(--ink);padding:4px 10px;border-radius:999px;margin-bottom:14px}
+  .svc-ai::before{display:none}
+  .svc-ai:hover{border-color:var(--accent)}
+  /* sectors (dark) */
+  .dark{background:var(--ink);color:var(--bg)}
+  .dark .sub{color:#B9B5AC}
+  .dark .kicker{color:#9A968D}
+  .sectors{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .sector{background:var(--dark-2);border-radius:24px;padding:26px;border:1px solid #45433F;transition:transform .35s var(--ease),border-color .35s}
+  .sector:hover{transform:translateY(-6px);border-color:var(--accent)}
+  .sector .emoji{font-size:34px;display:inline-block;transition:transform .5s var(--ease)}
+  .sector:hover .emoji{transform:rotate(-12deg) scale(1.15)}
+  .sector .tag{display:block;margin-top:18px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  .sector h3{font-size:24px;letter-spacing:-.02em;margin:6px 0 10px}
+  .sector p{color:#C9C5BC;font-size:16px}
+  .sector ul{list-style:none;margin-top:18px;display:grid;gap:8px}
+  .sector li{font-size:14.5px;color:#DDD9D0;padding-left:20px;position:relative}
+  .sector li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+
+  /* portfolio */
+  .work-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+  .work-head .sub{margin-bottom:0}
+  .pill{display:inline-block;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1.5px dashed var(--ink-3);color:var(--ink-2)}
+  .works{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .work{cursor:default}
+  .work .frame{border-radius:24px;aspect-ratio:4/5;position:relative;overflow:hidden;padding:26px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .5s var(--ease)}
+  .work:hover .frame{transform:scale(.98) rotate(-1deg)}
+  .work .frame .slides{position:absolute;right:16px;top:16px;display:flex;gap:4px}
+  .work .frame .slides i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.3}
+  .work .frame .slides i:first-child{opacity:1}
+  .work .frame .big{position:relative;z-index:2;max-width:72%;font-size:clamp(24px,2.6vw,32px);font-weight:800;line-height:1.08;letter-spacing:-.03em;transition:transform .5s var(--ease)}
+  .work:hover .frame .big{transform:translateY(-6px)}
+  .work .frame .small{font-size:13px;font-weight:700;opacity:.75}
+  .f-cafe{background:var(--accent);color:var(--ink)}
+  .f-clinic{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .f-solar{background:var(--ink);color:var(--bg)}
+  .f-solar .big em{font-style:normal;color:var(--accent)}
+  .f-clinic .big em{font-style:normal;background:linear-gradient(transparent 60%,var(--accent) 60%)}
+  .sun{position:absolute;width:160px;height:160px;border-radius:50%;background:var(--accent);right:-40px;bottom:-40px;opacity:.95;animation:spin 18s linear infinite}
+  .sun::before{content:"";position:absolute;inset:-22px;border-radius:50%;border:2px dashed var(--accent);opacity:.6}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .cup{position:absolute;right:22px;bottom:22px;width:84px;height:84px;border-radius:50%;background:var(--ink);opacity:.9}
+  .cup::after{content:"";position:absolute;inset:18px;border-radius:50%;background:#7A5A3A}
+  .steam{position:absolute;right:52px;bottom:104px;width:4px;height:26px;border-radius:4px;background:var(--ink);opacity:.4;animation:steam 2.4s ease-in-out infinite}
+  .steam.s2{right:64px;animation-delay:.6s}
+  @keyframes steam{0%{transform:translateY(8px);opacity:0}50%{opacity:.45}100%{transform:translateY(-14px);opacity:0}}
+  .drops{position:absolute;right:24px;bottom:24px;display:flex;gap:8px}
+  .drops i{width:14px;height:20px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--accent);animation:drop 2.2s ease-in-out infinite}
+  .drops i:nth-child(2){animation-delay:.3s}.drops i:nth-child(3){animation-delay:.6s}
+  @keyframes drop{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .work h3{font-size:19px;margin-top:16px;letter-spacing:-.02em}
+  .work p{font-size:15px;color:var(--ink-2)}
+
+  /* process */
+  .process{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+  .pstep{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 24px 30px;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+  .pstep:hover{transform:translateY(-4px);box-shadow:0 22px 44px -26px rgba(0,0,0,.3);border-color:transparent}
+  .pstep-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(20px,4vh,44px)}
+  .pstep .dot{width:48px;height:48px;border-radius:50%;background:var(--bg);border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:16px;transition:background .4s,transform .4s var(--ease)}
+  .pstep:hover .dot{background:var(--accent);transform:scale(1.08)}
+  .pstep-ic{width:44px;height:44px;border-radius:14px;background:var(--bg-2);display:grid;place-items:center}
+  .pstep-ic svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .pstep h3{font-size:20px;margin:0 0 8px;letter-spacing:-.02em}
+  .pstep p{font-size:15.5px;color:var(--ink-2)}
+  .process-cta{margin-top:16px;background:var(--ink);color:var(--bg);border-radius:24px;padding:18px 18px 18px 30px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-weight:700;font-size:clamp(16px,1.5vw,19px)}
+  .btn-accent{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+
+  /* pricing */
+  .plans{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:36px;display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s}
+  .plan:hover{transform:translateY(-6px);box-shadow:0 30px 60px -36px rgba(0,0,0,.35)}
+  .plan.featured{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .plan.featured .price small,.plan.featured .price-note{color:#B9B5AC}
+  .plan.featured li::before{border-color:var(--accent)}
+  .plan .badge{align-self:flex-start;background:var(--accent);color:var(--ink);font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+  .plan-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+  .plan-no{font-size:14px;font-weight:800;color:var(--ink-3)}
+  .plan-tag{font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--bg-2);color:var(--ink)}
+  .plan.featured .plan-tag{background:var(--accent)}
+  .plan.featured .plan-no{color:#8C887F}
+  .plan h3{font-size:clamp(26px,2.6vw,32px);letter-spacing:-.03em;line-height:1.1}
+  .plan-desc{color:var(--ink-2);font-size:16.5px;margin:10px 0 24px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+  .plan.featured .plan-desc{color:#C9C5BC;border-bottom-color:#45433F}
+  .plan-foot{font-size:14px;color:var(--ink-3);margin:-8px 0 16px}
+  .plan.featured .plan-foot{color:#9A968D}
+  .price{font-size:52px;font-weight:800;letter-spacing:-.04em;margin:16px 0 4px;line-height:1}
+  .price small{font-size:17px;font-weight:500;color:var(--ink-2);letter-spacing:0}
+  .price{font-size:clamp(26px,2.8vw,34px);line-height:1.15}
+  .price-note{color:var(--ink-2);font-size:14px;margin-bottom:24px}
+  .plan ul{list-style:none;display:grid;gap:12px;margin-bottom:30px;flex:1}
+  .plan li{padding-left:30px;position:relative;font-size:16px}
+  .plan li::before{content:"";position:absolute;left:2px;top:6px;width:14px;height:8px;border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(-45deg)}
+  .plan.featured .btn{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+  .fine{color:var(--ink-3);font-size:14px;margin-top:20px}
+
+
+  /* blog teaser */
+  .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .post{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;text-decoration:none;display:flex;flex-direction:column;gap:12px;transition:transform .35s var(--ease),border-color .35s}
+  .post:hover{transform:translateY(-6px);border-color:var(--ink)}
+  .post .meta{font-size:13px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em}
+  .post h3{font-size:21px;line-height:1.25;letter-spacing:-.02em}
+  .post p{font-size:15.5px;color:var(--ink-2);flex:1}
+  .post .more{font-weight:700;font-size:15px}
+  .post .more span{display:inline-block;transition:transform .25s var(--ease)}
+  .post:hover .more span{transform:translateX(4px)}
+  .blog-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:44px}
+  .blog-head .sub{margin-bottom:0}
+
+  /* faq */
+  .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+  details{border-bottom:1px solid var(--line);padding:22px 0}
+  summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary .pm{flex-shrink:0;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);position:relative;transition:background .3s,transform .4s var(--ease)}
+  summary .pm::before,summary .pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--ink);transform:translate(-50%,-50%)}
+  summary .pm::after{transform:translate(-50%,-50%) rotate(90deg)}
+  details[open] summary .pm{background:var(--accent);border-color:var(--accent);transform:rotate(45deg)}
+  details p{color:var(--ink-2);margin-top:12px;max-width:62ch}
+
+  /* contact */
+  .contact{background:var(--accent);border-radius:36px;padding:72px 48px;position:relative;overflow:hidden}
+  .contact h2{max-width:16ch}
+  .contact .sub{color:var(--ink);opacity:.8;margin-bottom:34px}
+  .contact .ring{position:absolute;border-radius:50%;border:2px solid var(--ink);opacity:.12}
+  .contact .r1{width:420px;height:420px;right:-120px;top:-140px}
+  .contact .r2{width:260px;height:260px;right:40px;bottom:-160px}
+  .contact-grid{display:grid;grid-template-columns:1.45fr .7fr;gap:40px;align-items:end;position:relative}
+  .channels{display:grid;gap:12px}
+  .channel{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--bg);border-radius:18px;padding:18px 20px;text-decoration:none;font-weight:700;transition:transform .3s var(--ease)}
+  .channel:hover{transform:translateX(6px)}
+  .channel small{display:block;font-weight:500;color:var(--ink-2);font-size:13px}
+
+  footer{padding:clamp(12px,3vh,32px) 0 clamp(20px,4vh,40px);color:var(--ink-2);font-size:14px}
+  footer .row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  .big-logo{font-size:clamp(72px,min(17vw,24vh),230px);font-weight:800;letter-spacing:-.06em;line-height:.85;color:var(--ink);margin-bottom:clamp(14px,3vh,28px);user-select:none}
+  .big-logo .dot{color:var(--accent)}
+
+  /* progress bar */
+  .progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:60}
+
+  @media (max-width:960px){
+    .hero-text{padding-left:0}
+    .posts{grid-template-columns:1fr 1fr}
+    .wrap.hero{overflow:hidden;grid-template-columns:1fr;min-height:auto;padding-top:120px}
+    .phone-wrap{margin-top:20px}
+    .about,.faq-grid,.contact-grid{grid-template-columns:1fr;gap:36px}
+    .services,.sectors,.works{grid-template-columns:1fr 1fr}
+    .process{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:700px){
+    .posts{grid-template-columns:1fr}
+    .nav-links a.l{display:none}
+    .nav-links{gap:10px}
+    .services,.sectors,.works,.plans,.process{grid-template-columns:1fr}
+    section{padding:80px 0}
+    .contact{padding:48px 22px;border-radius:28px}
+    .plan{padding:28px}
+    .fc1{left:0}.fc2{right:0}
+  }
+  @media (max-width:420px){
+    .wrap{padding:0 16px}
+    .cta-row .btn{width:100%}
+    .phone{width:260px}.screen{height:500px}
+    .values{grid-template-columns:1fr}
+  }
+
+  /* full-screen sections with a soft snap (desktop / tablet landscape) */
+  .sec-in>.wrap{transition:transform .9s var(--ease),opacity .9s var(--ease)}
+  .sec-in:not(.on)>.wrap{transform:translateY(28px) scale(.985);opacity:.55}
+  @media (min-width:961px) and (min-height:620px){
+    html{scroll-snap-type:y proximity}
+    .wrap.hero{min-height:100svh;padding-bottom:40px;scroll-snap-align:start}
+    main>section,.end-screen{min-height:calc(100svh - 72px);display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;scroll-margin-top:72px;padding-top:clamp(32px,6vh,72px)!important;padding-bottom:clamp(32px,6vh,72px)}
+    main>section>.wrap{width:100%}
+    .end-screen{padding:0}
+    h2{font-size:clamp(32px,min(4.6vw,6.6vh),56px)}
+    .sub{margin-bottom:clamp(22px,4vh,44px)}
+    .svc{padding:clamp(18px,2.6vh,28px) 26px}
+    .svc .icon{width:44px;height:44px;border-radius:14px;margin:clamp(8px,1.4vh,16px) 0 clamp(8px,1.6vh,16px)}
+    .svc .icon svg{width:22px;height:22px}
+    .svc h3{font-size:19px;margin-bottom:4px}
+    .svc p{font-size:15px}
+    .plan{padding:clamp(22px,3.4vh,34px) 32px}
+    .plan-top{margin-bottom:clamp(10px,2vh,22px)}
+    .plan-desc{margin:8px 0 clamp(10px,2vh,20px);padding-bottom:clamp(10px,2vh,20px)}
+    .plan ul{gap:clamp(6px,1.1vh,12px);margin-bottom:clamp(14px,2.6vh,28px)}
+    .plan li{font-size:15.5px}
+  }
+  @media (min-width:961px) and (min-height:620px) and (max-height:820px){
+    .end-screen .big-logo{font-size:clamp(72px,min(17vw,18vh),230px)}
+    .band{padding:10px 0}
+    .posts-end{padding:16px 0}
+    .svc .num{display:none}
+    .services{gap:12px}
+    .svc .icon{margin-top:0}
+    .plan h3{font-size:24px}
+    .plan-desc{font-size:15px}
+    .plan li{font-size:14.5px}
+    .plan{padding:18px 28px}
+    .plan-top{margin-bottom:8px}
+    .plan ul{gap:5px;margin-bottom:12px}
+    .plan-foot{margin:-4px 0 10px}
+    #paketler .sub{margin-bottom:18px}
+    .wrap.hero{padding-top:84px;padding-bottom:12px}
+    .big-logo{font-size:clamp(72px,min(15vw,20vh),200px)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-snap-type:none!important}
+    .sec-in:not(.on)>.wrap{transform:none;opacity:1}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .rv{opacity:1;transform:none}.hl{background-size:100% 42%}.tile{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Doft Studio","alternateName":"doft.","url":"https://wearedoft.com/","logo":"https://wearedoft.com/favicon.svg","description":"İzmir merkezli sosyal medya yönetimi, içerik üretimi, marka kimliği ve web tasarımı stüdyosu. Her sektörden küçük ve orta ölçekli işletmeyle uzaktan çalışır.","address":{"@type":"PostalAddress","addressLocality":"İzmir","addressCountry":"TR"},"areaServed":[{"@type":"City","name":"İzmir"},{"@type":"Country","name":"Türkiye"}],"sameAs":["https://instagram.com/wearedoft"],"knowsLanguage":["tr","en"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Paketler","itemListElement":[{"@type":"Offer","name":"Sosyal medya paketi","description":"Haftada 3 post, haftada 3 hikaye, aylık içerik planı ve rapor."},{"@type":"Offer","name":"Tam dijital destek paketi","description":"Sosyal medya paketine ek olarak tek sayfalık web sitesi ve Google İşletme Profili kurulumu."}]}}
+</script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="doft.">doft<span class="dot">.</span></a>
+    <nav class="nav-links">
+      <a class="l" href="#hakkimizda" data-i18n="nav1">Hakkımızda</a>
+      <a class="l" href="#hizmetler" data-i18n="nav2">Hizmetler</a>
+      <a class="l" href="#paketler" data-i18n="nav4">Paketler</a>
+      <a class="l" href="blog/index.html" data-href-en="blog/en/index.html" data-i18n="nav3">Blog</a>
+      <div class="lang" role="group" aria-label="Dil">
+        <button type="button" data-lang="tr" class="on">TR</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <a class="btn btn-dark btn-sm" href="#iletisim" data-i18n="navcta">İletişim</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <div class="hero-text">
+      <h1 class="rv"><span data-i18n="h1a"></span>
+        <span class="rot" id="rot">
+          <span class="on" data-i18n="r0">İşletmenizi</span>
+          <span data-i18n="r1">Kafenizi</span>
+          <span data-i18n="r2">Kliniğinizi</span>
+          <span data-i18n="r3">Firmanızı</span>
+        </span><br><span data-i18n="h1b">teknolojiyle buluşturalım.</span></h1>
+      <p class="lead rv d2" data-i18n="lead">Siz işinize odaklanın, sosyal medyanızdan web sitenize kadar size akıllı dijital çözümler sunalım.</p>
+      <div class="cta-row rv d3">
+        <a class="btn btn-dark" href="https://ig.me/m/wearedoft" target="_blank" rel="noopener"><span data-i18n="cta1">Ücretsiz analiz isteyin</span> <span class="arr">→</span></a>
+        <a class="btn btn-ghost" href="#hizmetler" data-i18n="cta2">Hizmetlere göz atın</a>
+      </div>
+      <p class="hero-note rv d4" data-i18n="heronote">5 sayfalık analiz, ücretsiz ve bağlayıcı değil.</p>
+    </div>
+
+    <div class="phone-wrap rv d2" id="phoneWrap">
+      <div class="phone" id="phone">
+        <div class="screen">
+          <div class="ig-top">
+            <div class="ig-av"><span>doft<b>.</b></span></div>
+            <div class="ig-stats"><div><strong id="pc">14</strong><span data-i18n="st1">gönderi</span></div><div><strong id="fol">0</strong><span data-i18n="st2">takipçi</span></div><div><strong>0</strong><span data-i18n="st3">takip</span></div></div>
+          </div>
+          <div class="ig-bio"><strong>Doft Studio</strong><br><span style="color:var(--ink-3)">Dijital ajans</span><br>we make businesses work smarter.<br>Sosyal medya · İçerik · Web<br>📍 İzmir · 🔗 wearedoft.com</div>
+          <a class="ig-feed" href="https://instagram.com/wearedoft" target="_blank" rel="noopener" aria-label="Instagram: @wearedoft"><div class="ig-grid" id="grid"></div></a>
+        </div>
+      </div>
+      <div class="float-card fc1"><span class="ic">♥</span><span data-i18n="fc1">Yeni gönderi yayında</span></div>
+      <div class="float-card fc2"><span class="ic">✉</span><span data-i18n="fc2">Yeni mesaj: "Teklif alabilir miyim?"</span></div>
+    </div>
+  </div>
+
+
+  <!-- ABOUT -->
+  <section id="hakkimizda" class="about-top">
+    <div class="wrap about-grid">
+    <div class="about-intro">
+      <p class="kicker rv" data-i18n="k1">Hakkımızda</p>
+      <h2 class="rv d1"><span data-i18n="ah2a">İşletmelerin</span> <span class="hl" data-i18n="ah2b">dijital ekibi.</span></h2>
+      <p class="intro rv d2" data-i18n-html="ap1">Doft, İzmir'den uzaktan çalışan küçük bir dijital ekip. Her ölçekten ve her sektörden işletmenin sosyal medyasını, içeriklerini ve web sitesini tek elden yönetiyoruz.</p>
+      <p class="intro sep rv d2" data-i18n="ap1s">Ajans gibi pahalı ve uzak değil, freelancer gibi dağınık da değil.</p>
+      <p class="intro rv d2" data-i18n="ap2">Çalışmaya her zaman işletmenizi tanıyarak başlıyoruz: müşteriniz kim, sizi rakiplerinizden ayıran ne, hangi kanalda ne eksik? Ardından aylık bir plan hazırlıyor, siz onaylamadan hiçbir şey paylaşmıyoruz. Jargon kullanmadan konuşuyor, her ayın sonunda ne yaptığımızı ve ne değiştiğini sade bir raporla gösteriyoruz.</p>
+      <p class="slogan rv d3">we make businesses work smarter<span class="dot">.</span></p>
+    </div>
+    <div class="about-visual rv d2" aria-hidden="true">
+      <div class="av-browser">
+        <div class="av-bar"><i></i><i></i><i></i><span>isletmeniz.com</span></div>
+        <div class="av-page">
+          <div class="av-hero"><b></b><b></b><b class="y"></b></div>
+          <div class="av-tiles"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+      <div class="av-post">
+        <div class="av-post-h"><span class="av-ava">d.</span><span class="av-lines"><b></b><b></b></span></div>
+        <img src="img/ig/gun-07.webp" alt="" loading="lazy">
+        <div class="av-post-f"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 21s-7.5-4.6-9.5-9.1C1 8.4 3.4 5 6.8 5c2 0 3.6 1.1 5.2 3 1.6-1.9 3.2-3 5.2-3C20.6 5 23 8.4 21.5 11.9 19.5 16.4 12 21 12 21z" fill="#E4405F"/></svg><b></b></div>
+      </div>
+      <div class="av-chip av-chart"><svg viewBox="0 0 64 36" width="64" height="36"><rect x="2" y="22" width="9" height="12" rx="2"/><rect x="15" y="16" width="9" height="18" rx="2"/><rect x="28" y="19" width="9" height="15" rx="2"/><rect x="41" y="9" width="9" height="25" rx="2"/><rect x="54" y="2" width="9" height="32" rx="2" class="y"/></svg><span data-i18n="av1">Aylık rapor</span></div>
+      <div class="av-chip av-pin"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="#2B2B2B"/><circle cx="12" cy="10" r="2.6" fill="#F5C518"/></svg><span data-i18n="av2">Haritada görünür</span></div>
+    </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="hizmetler" style="padding-top:20px">
+    <div class="wrap">
+      <p class="kicker rv" data-i18n="k2">Hizmetler</p>
+      <h2 class="rv d1"><span data-i18n="sh2a">Tek elden,</span> <span class="hl" data-i18n="sh2b">her şey.</span></h2>
+      <p class="sub rv d2" data-i18n="ssub">Beş ayrı kişiyle uğraşmayın. Hesabınız, içerikleriniz, markanız ve siteniz aynı masada.</p>
+      <div class="services">
+        <div class="svc rv">
+          <span class="num">01</span>
+          <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></div>
+          <h3 data-i18n="s1">Sosyal medya yönetimi</h3>
+          <p data-i18n="s1p">Aylık plan, paylaşım takvimi, yorum ve mesajların takibi. Hesabınız hiç boş kalmaz.</p>
+        </div>
+        <div class="svc rv d1">
+          <span class="num">02</span>
+          <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg></div>
+          <h3 data-i18n="s2">İçerik üretimi</h3>
+          <p data-i18n="s2p">Carousel postlar, hikayeler ve metinler. Sizin ürününüze, sizin müşterinize göre.</p>
+        </div>
+        <div class="svc rv d2">
+          <span class="num">03</span>
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></div>
+          <h3 data-i18n="s3">Marka kimliği</h3>
+          <p data-i18n="s3p">Logo düzeni, renkler, yazı tipi ve konuşma dili. Her postta aynı karakter.</p>
+        </div>
+        <div class="svc rv">
+          <span class="num">04</span>
+          <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div>
+          <h3 data-i18n="s4">Web tasarımı</h3>
+          <p data-i18n="s4p">Telefonda hızlı açılan, menünüzü ve iletişim bilgilerinizi net gösteren tek sayfalık siteler.</p>
+        </div>
+        <div class="svc rv d1">
+          <span class="num">05</span>
+          <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+          <h3 data-i18n="s5">Kreatif strateji</h3>
+          <p data-i18n="s5p">Ne paylaşacağımızı tahminle değil, hedef kitlenize ve rakiplerinize bakarak seçiyoruz.</p>
+        </div>
+        <div class="svc rv d2">
+          <span class="num">06</span>
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg></div>
+          <h3 data-i18n="s6">Dijital pazarlama</h3>
+          <p data-i18n="s6p">Google İşletme Profili, haritada görünürlük ve doğru kişiye ulaşan paylaşımlar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="nasil" style="padding-top:20px">
+    <div class="wrap">
+      <p class="kicker rv" data-i18n="k5">Nasıl çalışıyoruz</p>
+      <h2 class="rv d1" data-i18n="ph2">Dört adım, sürpriz yok.</h2>
+      <p class="sub rv d2" data-i18n="psub">İlk konuşmadan ilk paylaşıma kadar ne olacağını baştan biliyorsunuz.</p>
+      <div class="process rv" id="process">
+        <div class="pstep"><div class="pstep-top"><div class="dot">1</div><span class="pstep-ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span></div><h3 data-i18n="p1">Ücretsiz analiz</h3><p data-i18n="p1p">Hesabınıza ve sitenize bakıp 5 sayfalık ücretsiz bir analiz gönderiyoruz.</p></div>
+        <div class="pstep"><div class="pstep-top"><div class="dot">2</div><span class="pstep-ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span></div><h3 data-i18n="p2">Tanışma</h3><p data-i18n="p2p">Hedefinizi, müşterinizi ve bütçenizi konuşup paketi netleştiriyoruz.</p></div>
+        <div class="pstep"><div class="pstep-top"><div class="dot">3</div><span class="pstep-ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M9 14.5l2 2 4-4"/></svg></span></div><h3 data-i18n="p3">Plan ve onay</h3><p data-i18n="p3p">Aylık içerik planı hazır. Siz onaylamadan hiçbir şey paylaşılmıyor.</p></div>
+        <div class="pstep"><div class="pstep-top"><div class="dot">4</div><span class="pstep-ic"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M7.5 15l4-4 3 3 5-6"/></svg></span></div><h3 data-i18n="p4">Paylaşım ve rapor</h3><p data-i18n="p4p">İçerikler zamanında çıkıyor, ay sonunda kısa bir raporla sonucu görüyorsunuz.</p></div>
+      </div>
+      <div class="process-cta rv d2">
+        <span data-i18n="pcta">İlk adım ücretsiz, hiçbir bağlayıcılığı yok.</span>
+        <a class="btn btn-accent" href="https://ig.me/m/wearedoft" target="_blank" rel="noopener"><span data-i18n="cta1">Ücretsiz analiz isteyin</span> <span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="paketler" style="background:var(--bg-2)">
+    <div class="wrap">
+      <p class="kicker rv" data-i18n="k6">Paketler</p>
+      <h2 class="rv d1"><span data-i18n="prh2a">İki paket,</span> <span class="hl" data-i18n="prh2b">size özel teklif.</span></h2>
+      <p class="sub rv d2" data-i18n="prsub">İşletmenize uygun paketi ücretsiz analizden sonra birlikte seçelim.</p>
+      <div class="plans">
+        <div class="plan rv">
+          <div class="plan-top"><span class="plan-no">01</span><span class="plan-tag" data-i18n="pt1">Başlangıç</span></div>
+          <h3 data-i18n="pl1">Sosyal medya</h3>
+          <p class="plan-desc" data-i18n="q1">Instagram hesabınızı baştan sona biz yönetelim.</p>
+          <ul>
+            <li data-i18n="pl1a">Haftada 3 post</li>
+            <li data-i18n="pl1b">Haftada 3 hikaye</li>
+            <li data-i18n="pl1c">Aylık içerik planı ve sizin onayınız</li>
+            <li data-i18n="pl1d">Metin yazımı ve görsel tasarım</li>
+            <li data-i18n="pl1e">Ay sonu kısa performans raporu</li>
+          </ul>
+          <p class="plan-foot" data-i18n="pn">3 aylık çalışma · size özel teklif</p>
+          <a class="btn btn-ghost" href="https://ig.me/m/wearedoft" target="_blank" rel="noopener" data-i18n="ask">Teklif isteyin</a>
+        </div>
+        <div class="plan featured rv d1">
+          <div class="plan-top"><span class="plan-no">02</span><span class="plan-tag" data-i18n="badge">En çok önerdiğimiz</span></div>
+          <h3 data-i18n="pl2">Tam dijital destek</h3>
+          <p class="plan-desc" data-i18n="q2">Hesabınız, web siteniz ve Google profiliniz tek elden.</p>
+          <ul>
+            <li data-i18n="pl2a">Sosyal medya paketindeki her şey</li>
+            <li data-i18n="pl2b">Telefona uygun, tek sayfalık web sitesi</li>
+            <li data-i18n="pl2c">Google İşletme Profili kurulumu</li>
+            <li data-i18n="pl2d">Haritada ve aramada görünürlük</li>
+            <li data-i18n="pl2e">Siteniz için ufak güncellemeler</li>
+          </ul>
+          <p class="plan-foot" data-i18n="pn">3 aylık çalışma · size özel teklif</p>
+          <a class="btn" href="https://ig.me/m/wearedoft" target="_blank" rel="noopener" data-i18n="ask">Teklif isteyin</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="sss" style="padding-top:64px">
+    <div class="wrap faq-grid">
+      <div>
+        <p class="kicker rv" data-i18n="k7">Merak edilenler</p>
+        <h2 class="rv d1" data-i18n="fh2">Aklınıza takılan var mı?</h2>
+        <p class="sub rv d2" data-i18n="fsub">Aradığınız cevabı bulamadıysanız bize Instagram'dan yazın, size özel olarak yanıtlayalım.</p>
+      </div>
+      <div class="rv d2">
+        <details><summary><span data-i18n="q1">Analiz gerçekten ücretsiz mi?</span><i class="pm"></i></summary><p data-i18n="a1">Evet. Instagram hesabınızı yazmanız yeterli. Analizi gönderiyoruz, devam edip etmemek tamamen size kalmış.</p></details>
+        <details><summary><span data-i18n="q2">Neden en az 3 ay?</span><i class="pm"></i></summary><p data-i18n="a2">Sosyal medyada sonuç bir haftada gelmiyor. Üç ay, neyin işe yaradığını görüp ona göre ayar yapmamız için gereken en kısa süre.</p></details>
+        <details><summary><span data-i18n="q3">Paylaşılan içerikleri kim onaylıyor?</span><i class="pm"></i></summary><p data-i18n="a3">Siz. Her ayın planını önceden görüyorsunuz, onaylamadığınız hiçbir şey yayınlanmıyor.</p></details>
+        <details><summary><span data-i18n="q4">Fotoğraf çekmem gerekiyor mu?</span><i class="pm"></i></summary><p data-i18n="a4">Telefonla çektiğin birkaç fotoğraf yeter. Neyi, nasıl çekeceğinizi ilk hafta basit bir listeyle anlatıyoruz.</p></details>
+        <details><summary><span data-i18n="q5">İzmir dışında da çalışıyor musunuz?</span><i class="pm"></i></summary><p data-i18n="a5">Uzaktan çalışıyoruz, yani evet. Ama önceliğimiz İzmir'deki işletmeler çünkü şehri ve müşteriyi tanıyoruz.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section id="blog" style="padding-top:20px">
+    <div class="wrap">
+      <div class="blog-head">
+        <div>
+          <p class="kicker rv">Blog</p>
+          <h2 class="rv d1"><span data-i18n="bh2a">İşinize yarayacak</span> <span class="hl" data-i18n="bh2b">yazılar.</span></h2>
+          <p class="sub rv d2" data-i18n="bsub">Sosyal medya, Google ve web siteniz hakkında sade, uygulanabilir rehberler.</p>
+        </div>
+        <a class="btn btn-ghost rv d3" href="blog/index.html" data-href-en="blog/en/index.html"><span data-i18n="ball">Tüm yazılar</span> <span class="arr">→</span></a>
+      </div>
+      <div class="posts">
+        <a class="post rv" href="blog/instagram-profili-nasil-duzenlenir.html" data-href-en="blog/en/how-to-set-up-instagram-business-profile.html"><span class="meta" data-i18n="bp1m">Rehber · 5 dk</span><h3 data-i18n="bp1t">Instagram işletme profili nasıl düzenlenir? 10 dakikalık rehber</h3><p data-i18n="bp1p">Logo, isim alanı, bio formülü, link ve öne çıkanlar: 5 adımda profesyonel profil.</p><span class="more"><span data-i18n="bmore">Devamını oku</span> <span>→</span></span></a>
+        <a class="post rv d1" href="blog/web-sitesinde-olmasi-gerekenler.html" data-href-en="blog/en/what-every-business-website-needs.html"><span class="meta" data-i18n="bp2m">Kontrol listesi · 5 dk</span><h3 data-i18n="bp2t">Web sitenizde olması gereken 5 şey (ve en yaygın hata)</h3><p data-i18n="bp2p">Siteniz güzel ama kimse arayamıyorsa: 5 maddelik kontrol listesi.</p><span class="more"><span data-i18n="bmore">Devamını oku</span> <span>→</span></span></a>
+        <a class="post rv d2" href="blog/instagram-paylasim-saati-ve-planlama.html" data-href-en="blog/en/best-time-to-post-on-instagram.html"><span class="meta" data-i18n="bp3m">Araç ve ipucu · 4 dk</span><h3 data-i18n="bp3t">Instagram&#x27;da en iyi paylaşım saati nasıl bulunur ve postlar nasıl planlanır?</h3><p data-i18n="bp3p">En aktif saati bulun, Meta Business Suite ile haftayı tek seferde planlayın.</p><span class="more"><span data-i18n="bmore">Devamını oku</span> <span>→</span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="iletisim" style="padding-top:20px">
+    <div class="wrap">
+      <div class="contact rv">
+        <div class="ring r1"></div><div class="ring r2"></div>
+        <div class="contact-grid">
+          <div>
+            <p class="kicker" style="color:var(--ink)" data-i18n="k8">İletişim</p>
+            <h2 data-i18n="ch2">Önce bir bakalım, sonra konuşalım.</h2>
+            <p class="sub" data-i18n="csub">Instagram'dan bize yazın, hesabınızı inceleyip ücretsiz analizinizi gönderelim.</p>
+            <ul class="contact-perks">
+              <li data-i18n="pr1">Tek muhatap</li>
+              <li data-i18n="pr2">Onayınız olmadan paylaşım yok</li>
+              <li data-i18n="pr3">Aylık sade rapor</li>
+              <li data-i18n="pr4">Önce ücretsiz analiz</li>
+            </ul>
+            <a class="btn btn-dark" href="https://ig.me/m/wearedoft" target="_blank" rel="noopener"><span data-i18n="cta1">Ücretsiz analiz isteyin</span> <span class="arr">→</span></a>
+          </div>
+          <div class="channels">
+            <a class="channel" href="https://ig.me/m/wearedoft" target="_blank" rel="noopener"><span>Instagram DM<small>@wearedoft</small></span><span>↗</span></a>
+            <a class="channel" href="https://instagram.com/wearedoft" target="_blank" rel="noopener"><span data-i18n-html="ch2b">Profili görün<small>Örnek postlar orada</small></span><span>↗</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="end-screen">
+  <div class="band" aria-label="Hizmetler">
+    <div class="band-track"><span data-i18n="m1">Sosyal medya yönetimi</span><span data-i18n="m2">İçerik üretimi</span><span data-i18n="m3">Marka kimliği</span><span data-i18n="m4">Web tasarımı</span><span data-i18n="m5">Kreatif strateji</span><span data-i18n="m6">Dijital pazarlama</span><span data-i18n="m1">Sosyal medya yönetimi</span><span data-i18n="m2">İçerik üretimi</span><span data-i18n="m3">Marka kimliği</span><span data-i18n="m4">Web tasarımı</span><span data-i18n="m5">Kreatif strateji</span><span data-i18n="m6">Dijital pazarlama</span></div>
+  </div>
+  <!-- LATEST POSTS -->
+  <section id="instagram" class="posts-end">
+    <div class="ig-strip rv">
+      <div class="wrap ig-strip-head">
+        <span><strong>@wearedoft</strong> <span data-i18n="igs">son paylaşımlarımız</span></span>
+        <div class="ig-nav"><button class="ig-arrow" data-dir="-1" aria-label="Geri">←</button><button class="ig-arrow" data-dir="1" aria-label="İleri">→</button>
+        <a class="btn btn-ghost btn-sm" href="https://instagram.com/wearedoft" target="_blank" rel="noopener"><span data-i18n="igf">Takip edin</span> <span class="arr">↗</span></a></div>
+      </div>
+      <div class="ig-row" aria-label="Instagram: @wearedoft"><div class="ig-row-track" id="igRow"></div></div>
+    </div>
+  </section>
+<footer>
+  <div class="wrap">
+    <div class="big-logo rv">doft<span class="dot">.</span></div>
+    <div class="row">
+      <span>Doft Studio · İzmir · we make businesses work smarter.</span>
+      <span>© <span id="y">2026</span> Doft Studio</span>
+    </div>
+  </div>
+</footer>
+</div>
+
+<script>
+(function(){
+  const $ = (s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('#y').textContent = new Date().getFullYear();
+
+  // header + progress
+  const hdr=$('#hdr'), prog=$('#progress');
+  const onScroll=()=>{const st=scrollY;hdr.classList.toggle('scrolled',st>10);
+    const max=document.documentElement.scrollHeight-innerHeight;prog.style.width=(max>0?st/max*100:0)+'%';};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+
+  // each section eases in as it reaches the screen
+  const so=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{threshold:.18});
+  $$('main>section').forEach(sc=>{sc.classList.add('sec-in');so.observe(sc);});
+  // reveal
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  $$('.rv, h2:has(.hl)').forEach(el=>io.observe(el));
+  $$('.hl').forEach(h=>{const p=h.closest('.rv');if(!p) io.observe(h);});
+
+  // rotating word
+  const rs=$$('#rot span');let ri=0;
+  // English hero is our fixed slogan, so the word only rotates in Turkish
+  if(!reduce) setInterval(()=>{if(document.documentElement.lang==='en')return;const cur=rs[ri];cur.classList.remove('on');cur.classList.add('out');
+    ri=(ri+1)%rs.length;const nx=rs[ri];nx.classList.remove('out');void nx.offsetWidth;nx.classList.add('on');
+    setTimeout(()=>cur.classList.remove('out'),650);},2200);
+
+  // phone grid
+  // Gerçek takipçi sayısını buraya yazın (hesap açılınca)
+  const FOLLOWERS=0;
+  // Instagram feed: replace IG_POSTS with real post images when the account goes live (img/ig/*.webp)
+  const IG_POSTS=Array.from({length:14},(_,i)=>'img/ig/gun-'+String(i+1).padStart(2,'0')+'.webp');
+  const g=$('#grid');
+  const list=IG_POSTS.slice();while(list.length%3) list.push(IG_POSTS[list.length%IG_POSTS.length]);
+  $('#pc').textContent=IG_POSTS.length;
+  list.concat(list).forEach((src,i)=>{const d=document.createElement('div');d.className='tile img';d.style.backgroundImage='url('+src+')';d.style.animationDelay=(0.5+Math.min(i,8)*0.1)+'s';g.appendChild(d);});
+  if(reduce) g.style.animation='none';
+  const row=$('#igRow');IG_POSTS.forEach((src,i)=>{const a=document.createElement('a');a.href='https://instagram.com/wearedoft';a.target='_blank';a.rel='noopener';const im=document.createElement('img');im.src=src;im.alt='doft. Instagram gönderisi '+(i+1);im.loading='lazy';im.width=200;im.height=250;im.draggable=false;a.appendChild(im);row.appendChild(a);});
+  // strip: drifts on its own, and the visitor can also swipe, drag or use the arrows
+  [...row.children].forEach(a=>{const c=a.cloneNode(true);c.setAttribute('aria-hidden','true');c.tabIndex=-1;row.appendChild(c);});
+  const rowWrap=row.parentElement;let down=false,sx=0,sl=0,moved=false;
+  rowWrap.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=rowWrap.scrollLeft;rowWrap.classList.add('drag');});
+  addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>4)moved=true;rowWrap.scrollLeft=sl-dx;});
+  addEventListener('pointerup',()=>{down=false;rowWrap.classList.remove('drag');});
+  rowWrap.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false;}},true);
+  let pausedUntil=0,hover=false,pos=0;
+  const hold=ms=>{pausedUntil=performance.now()+ms;};
+  rowWrap.addEventListener('mouseenter',()=>hover=true);rowWrap.addEventListener('mouseleave',()=>hover=false);
+  rowWrap.addEventListener('pointerdown',()=>hold(2500));rowWrap.addEventListener('touchstart',()=>hold(3000),{passive:true});
+  rowWrap.addEventListener('wheel',()=>hold(2500),{passive:true});
+  document.querySelectorAll('.ig-arrow').forEach(b=>b.addEventListener('click',()=>{hold(2500);rowWrap.scrollBy({left:(+b.dataset.dir)*428,behavior:'smooth'});}));
+  const reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let last=performance.now();
+  const drift=t=>{const dt=Math.min(64,t-last);last=t;
+    const n=row.children.length/2;const half=n?row.children[n].offsetLeft-row.children[0].offsetLeft:0;
+    if(Math.abs(rowWrap.scrollLeft-pos)>2) pos=rowWrap.scrollLeft;
+    if(!reduceM&&!hover&&!down&&t>pausedUntil){pos+=dt*0.035;}
+    if(half>0){if(pos>=half)pos-=half;if(pos<0)pos+=half;}
+    if(Math.abs(rowWrap.scrollLeft-pos)>.5||pos<1) rowWrap.scrollLeft=pos;
+    requestAnimationFrame(drift);};
+  requestAnimationFrame(drift);
+  // follower counter
+  const fol=$('#fol');let n=0;const target=FOLLOWERS;
+  const tick=()=>{n=Math.min(target,n+Math.ceil((target-n)/12));fol.textContent=n>=1000?(n/1000).toFixed(1).replace('.',',')+'K':n;if(n<target)requestAnimationFrame(tick);};
+  setTimeout(()=>{if(reduce){n=target-1;}tick();},900);
+
+  // phone tilt
+  const pw=$('#phoneWrap'),ph=$('#phone');
+  if(!reduce && matchMedia('(hover:hover)').matches){
+    pw.addEventListener('mousemove',e=>{const r=pw.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      ph.style.transform=`rotate(4deg) rotateY(${x*14}deg) rotateX(${-y*14}deg)`;});
+    pw.addEventListener('mouseleave',()=>ph.style.transform='');
+  }
+
+  // i18n
+  const en={igs:"latest posts",igf:"Follow",bh2a:"Articles that",bh2b:"actually help.",bsub:"Plain, practical guides on social media, Google and your website (in Turkish).",ball:"All articles",st1:"posts",st2:"followers",st3:"following",nav1:"About",nav2:"Services",nav3:"Blog",nav4:"Pricing",navcta:"Contact",
+    eyebrow:"Izmir · digital support for businesses",h1a:"we make",r0:"businesses",r1:"cafés",r2:"clinics",r3:"companies",h1b:"work smarter.",
+    lead:"You focus on your business, and we bring you smart digital solutions, from your social media to your website.",
+    cta1:"Get a free audit",cta2:"See our services",heronote:"A 5-page audit. Free, no strings attached.",fc1:"New post is live",fc2:"New message: \"Can I get a quote?\"",
+    m1:"Social media management",m2:"Content creation",m3:"Brand identity",m4:"Web design",m5:"Creative strategy",m6:"Digital marketing",
+    k1:"About",ah2a:"The digital team for",ah2b:"businesses.",
+    ap1:"Doft is a small digital team working remotely from Izmir. We run social media, content and websites for businesses of every size and sector, all in one place.",ap1s:"Not as pricey and distant as an agency, not as scattered as a freelancer.",av1:"Monthly report",av2:"Found on the map",pr1:"One point of contact",pr1p:"No separate people for social media, content and web.",pr2:"Nothing goes live without your OK",pr2p:"You see and approve each month's plan in advance.",pr3:"A simple monthly report",pr3p:"What we did, what changed, what comes next.",pr4:"A free audit first",pr4p:"Before we start, we review your account and tell you where to begin.",ap2:"We always start by getting to know your business: who your customer is, what sets you apart, what is missing on each channel. Then we prepare a monthly plan, and nothing goes live without your approval. We skip the jargon and, at the end of every month, show you what we did and what changed in a simple report.",
+    
+    eq1:"doğa",namep:"Our name blends two words: doğa (nature) for a natural, friendly voice, and default for high standards in every job.",
+    v1:"Friendly",v1s:"We talk like people.",v2:"Organised",v2s:"Plan, approve, post.",v3:"Transparent",v3s:"Short monthly report.",v4:"Focused",v4s:"Three sectors, deep know-how.",
+    k2:"Services",sh2a:"Everything,",sh2b:"in one place.",ssub:"Don't juggle five different people. Your account, content, brand and website sit at the same table.",
+    s1:"Social media management",s1p:"Monthly plan, posting calendar, comments and DMs. Your account never goes quiet.",
+    s2:"Content creation",s2p:"Carousels, stories and captions, made for your product and your customers.",
+    s3:"Brand identity",s3p:"Logo usage, colours, type and tone of voice. The same character in every post.",
+    s4:"Web design",s4p:"One-page sites that load fast on phones and show your menu and contact info clearly.",
+    s5:"Creative strategy",s5p:"We pick what to post by looking at your audience and competitors, not by guessing.",
+    s6:"Digital marketing",s6p:"Google Business Profile, map visibility and posts that reach the right people.",
+    k3:"Who we work with",kh2:"We adapt to every sector.",ksub:"We work with businesses of all kinds. These are just a few examples; we tailor the same approach to yours.",
+    t1:"Cafés",t1h:"Fill your tables",t1p:"A profile that turns passers-by into regulars and makes your menu look irresistible.",t1a:"Menu and new item launches",t1b:"Stories about your place and team",t1c:"Ranking higher on maps",
+    t2:"Beauty clinics",t2h:"A profile people trust",t2p:"An account that explains treatments simply and makes booking easy.",t2a:"Treatment explainers",t2b:"FAQ series",t2c:"Booking via DM",
+    t3:"Solar energy",t3h:"Make the complex simple",t3p:"Content that explains savings, installation and incentives in plain words.",t3a:"\"How much will my bill drop?\" posts",t3b:"Installation walkthroughs",t3c:"A site that collects quote requests",t4:"And your sector",t4h:"Shop, office, studio...",t4p:"From restaurants to real estate, boutiques to workshops, we build a plan that fits.",t4a:"A content plan for your sector",t4b:"Competitor and audience analysis",t4c:"A package that fits you",
+    k4:"Work",wh2a:"Here's how it'll",wh2b:"look.",wsub:"Concept pieces we made for each sector. Real client work will fill this space as it comes.",pill:"Concept work",
+    w1s:"CAFÉ · CAROUSEL",w1b:"Your morning coffee is ready.<br>Just come by.",w1h:"Café: weekly menu series",w1p:"A warm, simple series spotlighting new items and the coffee of the day.",
+    w2s:"CLINIC · CAROUSEL",w2b:"Skincare<br><em>in 3 steps</em><br>explained.",w2h:"Clinic: explainer series",w2p:"Explains treatments clearly and calmly, building trust.",
+    w3s:"SOLAR · CAROUSEL",w3b:"Could your bill<br>drop by <em>half</em>?",w3h:"Solar: savings series",w3p:"Simplifies the numbers and nudges readers to ask for a quote.",
+    k5:"How we work",ph2:"Four steps, no surprises.",psub:"From the first chat to the first post, you know what happens next.",pcta:"The first step is free, with no commitment.",
+    p1:"Free audit",p1p:"We review your account and site and send a free 5-page audit.",p2:"Meet",p2p:"We talk goals, customers and budget, then settle on a package.",
+    p3:"Plan & approval",p3p:"Your monthly content plan is ready. Nothing goes live without your OK.",p4:"Post & report",p4p:"Content goes out on time, and a short report shows results at month end.",
+    k6:"Pricing",prh2a:"Two packages,",prh2b:"a tailored quote.",prsub:"We choose the right package for your business together after the free audit.",q1:"We run your Instagram account end to end.",q2:"Your account, website and Google profile in one place.",pt1:"Starter",
+    pl1:"Social media",mo:"/ month",pn:"3-month commitment · tailored quote",pl1a:"3 posts a week",pl1b:"3 stories a week",pl1c:"Monthly content plan with your approval",pl1d:"Copywriting and visual design",pl1e:"Short monthly performance report",ask:"Request a quote",
+    badge:"Our top pick",pl2:"Full digital support",pl2a:"Everything in Social media",pl2b:"Mobile-friendly one-page website",pl2c:"Google Business Profile setup",pl2d:"Visibility on maps and search",pl2e:"Small website updates",
+    k7:"FAQ",fh2:"Got questions?",fsub:"Can't find your answer? DM us on Instagram and we'll get back to you personally.",
+    q1:"Is the audit really free?",a1:"Yes. Just send us your Instagram handle. We send the audit, and whether to continue is entirely up to you.",
+    q2:"Why at least 3 months?",a2:"Social media doesn't pay off in a week. Three months is the shortest time to see what works and adjust.",
+    q3:"Who approves the posts?",a3:"You do. You see each month's plan in advance, and nothing goes live without your OK.",
+    q4:"Do I need to take photos?",a4:"A few phone photos are enough. In the first week we give you a simple shot list.",
+    q5:"Do you work outside Izmir?",a5:"We work remotely, so yes. But Izmir businesses come first because we know the city and its customers.",
+    k8:"Contact",ch2:"Let us take a look first, then we'll talk.",csub:"DM us on Instagram. We'll review your account and send your free audit.",
+    ch2b:"See the profile<small>Sample posts live there</small>",bmore:"Read more",bp1m:'Guide · 5 min',bp1t:'How to set up your Instagram business profile: a 10-minute guide',bp1p:'Logo, name field, bio formula, link and highlights: a professional profile in 5 steps.',bp2m:'Checklist · 5 min',bp2t:'5 things every business website needs (and the most common mistake)',bp2p:'Your site looks great but nobody can call you? A 5-point checklist.',bp3m:'Tool and tip · 4 min',bp3t:'How to find the best time to post on Instagram and schedule your posts',bp3p:'Find your most active hour and plan the whole week at once with Meta Business Suite.'};
+  const trCache={};
+  const setLang=l=>{
+    document.documentElement.lang=l;
+    $$('[data-i18n],[data-i18n-html]').forEach(el=>{
+      const k=el.dataset.i18n||el.dataset.i18nHtml, html=!!el.dataset.i18nHtml;
+      const id=k+'|'+(html?'h':'t');
+      if(!(id in trCache)) trCache[id]=html?el.innerHTML:el.textContent;
+      const v=l==='en'?en[k]:trCache[id];
+      if(v==null) return;
+      html?el.innerHTML=v:el.textContent=v;
+    });
+    $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+    $$('[data-href-en]').forEach(a=>{if(!a.dataset.hrefTr)a.dataset.hrefTr=a.getAttribute('href');a.setAttribute('href',l==='en'?a.dataset.hrefEn:a.dataset.hrefTr);});
+    if(l==='en'){rs.forEach((r,i)=>{r.classList.remove('out');r.classList.toggle('on',i===0);});ri=0;}
+    try{localStorage.setItem('doft-lang',l);}catch(e){}
+  };
+  $$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+  let saved=null;try{saved=localStorage.getItem('doft-lang');}catch(e){}
+  if(/[?&]lang=en\b/.test(location.search)) saved='en';
+  if(saved==='en') setLang('en');
+})();
+</script>
+</body>
+</html>
+
+</body></html>

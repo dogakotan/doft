@@ -1,0 +1,35 @@
+# Doft Studio (doft.)
+
+> İzmir merkezli, uzaktan çalışan dijital destek stüdyosu: sosyal medya yönetimi, içerik üretimi, marka kimliği, web tasarımı, kreatif strateji ve dijital pazarlama. Slogan: we make businesses work smarter.
+
+## Paketler
+- Sosyal medya paketi: haftada 3 post, 3 hikâye, aylık plan, rapor; 3 aylık çalışma
+- Tam dijital destek paketi: sosyal medya paketine ek olarak tek sayfalık web sitesi ve Google İşletme Profili kurulumu
+- Fiyatlar işletmeye özel tekliftir
+- Ücretsiz 5 sayfalık analiz
+
+## İletişim
+- Instagram: https://instagram.com/wearedoft
+- Web: https://wearedoft.com/
+
+## Blog (Türkçe)
+- [Instagram işletme profili nasıl düzenlenir? 10 dakikalık rehber](https://wearedoft.com/blog/instagram-profili-nasil-duzenlenir): Instagram profilinizi 10 dakikada profesyonel hale getirin: logo, isim alanı, 3 satırlık bio formülü, link ve öne çıkanlar. Küçük işletmeler için adım adım.
+- [Yapay zekâ ile Instagram post fikri ve açıklaması: 6 hazır prompt](https://wearedoft.com/blog/yapay-zeka-ile-instagram-post-fikri): ChatGPT ya da Claude ile haftalık post fikri, carousel başlığı ve post açıklaması yazdırmak için kopyalayıp kullanabileceğiniz 6 hazır prompt.
+- [Ücretsiz web sitesi nasıl kurulur? Küçük işletmeler için 3 araç](https://wearedoft.com/blog/ucretsiz-web-sitesi-nasil-kurulur): Bütçe yoksa bile bugün başlayabilirsiniz: Google İşletme Profili, Canva Sites ve Carrd ile ücretsiz web varlığı. Hangi araç hangi işletmeye uygun?
+- [Web sitenizde olması gereken 5 şey (ve en yaygın hata)](https://wearedoft.com/blog/web-sitesinde-olmasi-gerekenler): Küçük işletme web sitelerinin müşteri kaçırmasının en yaygın nedeni gizli iletişim bilgileri. Her web sitesinde olması gereken 5 şeyi ve iyi bir ana sayfanın 5 saniyede ne anlatması gerektiğini öğrenin.
+- [Instagram'da ilk 100 takipçi: Reklamsız 5 adım](https://wearedoft.com/blog/instagramda-ilk-100-takipci): Yeni açılan işletme hesabınızda reklam vermeden ilk 100 takipçiye ulaşmanın 5 adımı ve carousel kapağınızın neden her şeyi belirlediği.
+- [Instagram'da en iyi paylaşım saati nasıl bulunur ve postlar nasıl planlanır?](https://wearedoft.com/blog/instagram-paylasim-saati-ve-planlama): Takipçilerinizin en aktif olduğu saati bulun, Meta Business Suite ile postlarınızı ücretsiz planlayın. Paylaşım saatini değiştirerek etkileşimi artırmanın yolu.
+- [Küçük işletmeler için sosyal medya yönetimi: Nereden başlamalı?](https://wearedoft.com/blog/kucuk-isletmeler-icin-sosyal-medya-yonetimi): Küçük işletmenizin Instagram hesabını müşteri getiren bir kanala çevirmek için ilk 30 günde yapmanız gerekenler: profil, içerik planı, paylaşım sıklığı ve ölçüm.
+- [Google İşletme Profili nasıl açılır? Adım adım rehber](https://wearedoft.com/blog/google-isletme-profili-nasil-acilir): Google Haritalar ve aramada çıkmak için ücretsiz Google İşletme Profili nasıl açılır, nasıl doğrulanır ve nasıl güçlendirilir? Küçük işletmeler için adım adım anlatım.
+- [Sosyal medya yönetimi fiyatları neye göre belirlenir?](https://wearedoft.com/blog/sosyal-medya-yonetimi-fiyatlari): Sosyal medya yönetimi ücretini belirleyen kalemler: paylaşım sayısı, içerik türü, çekim, reklam yönetimi ve sözleşme süresi. Teklif alırken nelere dikkat etmelisiniz?
+
+## Blog (English)
+- [How to set up your Instagram business profile: a 10-minute guide](https://wearedoft.com/blog/en/how-to-set-up-instagram-business-profile): Make your Instagram profile look professional in 10 minutes: logo, name field, a 3-line bio formula, link and highlights. A step-by-step guide for small businesses.
+- [Instagram post ideas and captions with AI: 6 ready-to-use prompts](https://wearedoft.com/blog/en/ai-prompts-for-instagram-post-ideas): 6 copy-and-paste prompts for ChatGPT or Claude to generate weekly post ideas, carousel headlines and Instagram captions for your business.
+- [How to build a free website: 3 tools for small businesses](https://wearedoft.com/blog/en/free-website-for-small-business): You can start today even without a budget: a free web presence with Google Business Profile, Canva Sites and Carrd. Which tool suits which business?
+- [5 things every business website needs (and the most common mistake)](https://wearedoft.com/blog/en/what-every-business-website-needs): The most common reason small business websites lose customers is hidden contact details. Learn the 5 things every website needs and what a good homepage should say in 5 seconds.
+- [Your first 100 Instagram followers: 5 steps without ads](https://wearedoft.com/blog/en/first-100-instagram-followers): 5 steps to reach your first 100 followers on a new business account without paying for ads, and why your carousel cover decides everything.
+- [How to find the best time to post on Instagram and schedule your posts](https://wearedoft.com/blog/en/best-time-to-post-on-instagram): Find when your followers are most active and schedule your posts for free with Meta Business Suite. How changing your posting time can raise engagement.
+- [Social media management for small businesses: where to start?](https://wearedoft.com/blog/en/social-media-management-for-small-businesses): What to do in the first 30 days to turn your small business Instagram into a channel that brings customers: profile, content plan, posting frequency and measurement.
+- [How to create a Google Business Profile: a step-by-step guide](https://wearedoft.com/blog/en/how-to-create-google-business-profile): How to open, verify and strengthen a free Google Business Profile to appear on Google Maps and in search. A step-by-step guide for small businesses.
+- [What determines social media management pricing?](https://wearedoft.com/blog/en/social-media-management-pricing): The items that set the price of social media management: number of posts, content type, shoots, ad management and contract length. What to look for when you get a quote.
