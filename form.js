@@ -2,7 +2,7 @@
    Delivery: set FORM_KEY to a Web3Forms access key to receive submissions by email.
    While it is empty, the form prepares the message, copies it and opens the Instagram DM. */
 (function () {
-  var FORM_KEY = '';
+  var FORM_KEY = 'cabd2e1f-7e58-45fe-96b4-a9ec28bb1a1d';
   var DM = 'https://ig.me/m/wearedoft';
 
   var T = {
