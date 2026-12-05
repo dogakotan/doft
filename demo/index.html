@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doft Teklif ve Sipariş Takibi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, businesslike product screen a firm owner trusts in 5 seconds
+   IDEA: the office whiteboard of open quotes, turned into one live board
+   PICTURE: the board itself (columns by stage) under the figures
+   COLOUR and TYPE: Doft off-white, anthracite, one highlighter yellow; Manrope
+   LAYOUT: top bar, 4 figures, board, searchable list, side drawer for a record */
+:root{color-scheme:light dark;--bg:light-dark(#F7F5F0,#17181a);--card:light-dark(#fff,#222326);--ink:light-dark(#232427,#eeece6);--mute:light-dark(#6b6b6b,#a3a19b);--line:light-dark(#e6e2d8,#34353a);--y:#F5C518;--red:light-dark(#c0392b,#ff7b6b);--grn:light-dark(#1e7a46,#5fd08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px max(4vw,16px);border-bottom:1px solid var(--line);background:var(--card)}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.5px}.logo span{color:var(--y)}
+.co{color:var(--mute);font-size:13px}
+main{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 60px}
+h1{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:4px 0 4px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 18px}
+.note{display:inline-block;background:var(--y);color:#232427;font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font-size:clamp(20px,2.6vw,28px);font-weight:800;white-space:nowrap}
+.kpi small{color:var(--mute)}
+.kpi .warn{color:var(--red)}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:26px}
+.col{background:light-dark(#efece4,#1d1e21);border-radius:12px;padding:10px;min-height:200px}
+.col h3{font-size:13px;margin:2px 4px 10px;display:flex;justify-content:space-between}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.card .n{font-weight:700;font-size:14px}.card .m{font-size:12px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.late{color:var(--red);font-weight:700}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.bar h2{font-size:20px;margin:0;flex:1 1 200px}
+input,select,button,textarea{font:inherit;font-size:16px;color:var(--ink)}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:44px}
+button{min-height:44px;border-radius:8px;border:0;padding:0 16px;font-weight:700;cursor:pointer;background:var(--ink);color:var(--bg)}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+th{font-size:12px;color:var(--mute);font-weight:700}
+td.r,th.r{text-align:right;white-space:nowrap}
+tr[data-id]{cursor:pointer}tr[data-id]:hover td{background:light-dark(#fbf8ef,#2a2b2f)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px;background:light-dark(#efece4,#33343a);white-space:nowrap}
+.pill.s3{background:light-dark(#dff3e6,#1f3a2a);color:var(--grn)}
+.empty{padding:24px;text-align:center;color:var(--mute)}
+#dr{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;justify-content:flex-end;z-index:9}
+#dr.on{display:flex}
+#dr .p{width:min(440px,100%);height:100%;overflow:auto;background:var(--bg);padding:22px;display:flex;flex-direction:column;gap:12px}
+#dr label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.log{font-size:13px;color:var(--mute);border-left:2px solid var(--y);padding-left:10px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+footer{color:var(--mute);font-size:13px;margin-top:28px}
+@media(max-width:900px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.board{grid-template-columns:minmax(0,1fr)}.col{min-height:0}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:12px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">doft<span>.</span></div>
+  <div class="co">Örnek Ambalaj San. A.Ş. · Satış ekibi paneli</div>
+</header>
+<main>
+  <span class="note">Örnek veri ile çalışan demo</span>
+  <h1>Hangi teklif nerede, kimde, ne zaman?</h1>
+  <p class="sub">Excel ve WhatsApp yerine tek ekran: teklifler, siparişler ve geciken işler.</p>
+  <section class="kpis" id="kpis"></section>
+  <section class="board" id="board"></section>
+  <div class="bar">
+    <h2>Tüm kayıtlar</h2>
+    <input id="q" type="search" placeholder="Firma, ürün veya sorumlu ara" aria-label="Ara">
+    <select id="fs" aria-label="Aşama"><option value="">Tüm aşamalar</option></select>
+    <button id="add">+ Yeni teklif</button>
+  </div>
+  <table class="stack"><thead><tr><th>No</th><th>Firma</th><th>Ürün</th><th class="r">Tutar</th><th>Aşama</th><th>Sorumlu</th><th>Termin</th></tr></thead><tbody id="tb"></tbody></table>
+  <footer>Bu panel her firmanın kendi işine göre 2-4 haftada kurulur. Telefonda da çalışır. Hazırlayan: Doft · wearedoft.com</footer>
+</main>
+<div id="dr" role="dialog" aria-modal="true" aria-label="Kayıt"><div class="p" id="dp"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+{
+const ST=['Teklif verildi','Onay bekliyor','Üretimde','Sevk edildi'];
+const PEOPLE=['Ayşe K.','Murat D.','Elif S.','Can Y.'];
+const today=new Date();today.setHours(0,0,0,0);
+const d=n=>{const x=new Date(today);x.setDate(x.getDate()+n);return x};
+const fmtD=x=>x.toLocaleDateString('tr-TR',{day:'2-digit',month:'short'});
+const tl=n=>n.toLocaleString('tr-TR')+' TL';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const seed=[
+['Ege Gıda Ltd.','Karton koli 5.000 ad.',184000,0,0,-1],['Kordon Kozmetik','Etiket baskı',46500,1,1,-4],
+['Bornova Tekstil','Poşet 20.000 ad.',92000,2,2,6],['Aliağa Kimya','Varil etiketi',38000,0,3,2],
+['Çiğli Mobilya','Köşe koruyucu',27500,1,0,-2],['Torbalı Süt','Kapak folyosu',215000,2,1,3],
+['Gaziemir Elektronik','Antistatik poşet',64000,3,2,-6],['Menemen Seramik','Palet streç',118000,0,3,5],
+['Karşıyaka Kafe Zinciri','Bardak baskı',33000,1,2,1],['Urla Zeytinyağı','Hediye kutu',72000,3,0,-9],
+['Buca Plastik','Koli bandı',21000,2,3,-1],['Kemalpaşa Meyve','Meyve kasası',156000,0,1,4]
+];
+let rows;
+try{rows=JSON.parse(localStorage.getItem('doftDemo')||'null')}catch(e){}
+if(!Array.isArray(rows))rows=seed.map((r,i)=>({id:1040+i,f:r[0],u:r[1],t:r[2],s:r[3],p:PEOPLE[r[4]],due:d(r[5]).getTime(),log:['Kayıt oluşturuldu']}));
+const save=()=>{try{localStorage.setItem('doftDemo',JSON.stringify(rows))}catch(e){}};
+const late=r=>r.s<3&&r.due<today.getTime();
+const $=id=>document.getElementById(id);
+ST.forEach((s,i)=>$('fs').insertAdjacentHTML('beforeend',`<option value="${i}">${s}</option>`));
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800)}
+function render(){
+  const open=rows.filter(r=>r.s<2),prod=rows.filter(r=>r.s===2),lt=rows.filter(late);
+  const sum=a=>a.reduce((x,r)=>x+r.t,0);
+  $('kpis').innerHTML=[
+    ['Açık teklif',open.length+' adet',tl(sum(open))],
+    ['Üretimde',prod.length+' sipariş',tl(sum(prod))],
+    ['Geciken iş',`<span class="warn">${lt.length}</span>`,'termini geçmiş'],
+    ['Bu ay sevk',rows.filter(r=>r.s===3).length+' sipariş',tl(sum(rows.filter(r=>r.s===3)))]
+  ].map(k=>`<div class="kpi"><small>${k[0]}</small><b>${k[1]}</b><small>${k[2]}</small></div>`).join('');
+  $('board').innerHTML=ST.map((s,i)=>{const c=rows.filter(r=>r.s===i);return `<div class="col"><h3><span>${s}</span><span>${c.length}</span></h3>${c.map(r=>`<div class="card" data-id="${r.id}" tabindex="0"><div class="n">${esc(r.f)}</div><div class="m"><span>${tl(r.t)}</span><span class="${late(r)?'late':''}">${late(r)?'Gecikti · ':''}${fmtD(new Date(r.due))}</span></div></div>`).join('')}</div>`}).join('');
+  const q=$('q').value.trim().toLocaleLowerCase('tr'),fs=$('fs').value;
+  const list=rows.filter(r=>(fs===''||r.s==+fs)&&(!q||(r.f+' '+r.u+' '+r.p).toLocaleLowerCase('tr').includes(q)));
+  $('tb').innerHTML=list.length?list.map(r=>`<tr data-id="${r.id}"><td>#${r.id}</td><td>${esc(r.f)}</td><td>${esc(r.u)}</td><td class="r">${tl(r.t)}</td><td><span class="pill s${r.s}">${ST[r.s]}</span></td><td>${esc(r.p)}</td><td class="${late(r)?'late':''}">${fmtD(new Date(r.due))}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">Bu aramaya uyan kayıt yok.</td></tr>`;
+}
+function openRec(id){
+  const r=rows.find(x=>x.id===id);const isNew=!r;
+  const v=r||{id:Math.max(...rows.map(x=>x.id))+1,f:'',u:'',t:0,s:0,p:PEOPLE[0],due:d(7).getTime(),log:[]};
+  const ds=new Date(v.due);const iso=`${ds.getFullYear()}-${String(ds.getMonth()+1).padStart(2,'0')}-${String(ds.getDate()).padStart(2,'0')}`;
+  $('dp').innerHTML=`<div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">${isNew?'Yeni teklif':'#'+v.id}</h2><button class="ghost" id="x">Kapat</button></div>
+  <label>Firma<input id="ef" value="${esc(v.f)}"></label>
+  <label>Ürün / iş<input id="eu" value="${esc(v.u)}"></label>
+  <label>Tutar (TL)<input id="et" type="number" inputmode="numeric" value="${v.t||''}"></label>
+  <label>Sorumlu<select id="ep">${PEOPLE.map(p=>`<option${p===v.p?' selected':''}>${p}</option>`).join('')}</select></label>
+  <label>Termin<input id="ed" type="date" value="${iso}"></label>
+  <label>Aşama<select id="es">${ST.map((s,i)=>`<option value="${i}"${i===v.s?' selected':''}>${s}</option>`).join('')}</select></label>
+  <div class="row"><button id="sv">Kaydet</button>${!isNew&&v.s<3?`<button class="ghost" id="nx">Sonraki aşamaya al</button>`:''}</div>
+  ${isNew?'':`<div><b style="font-size:13px">Geçmiş</b>${v.log.map(l=>`<div class="log">${esc(l)}</div>`).join('')}</div>`}`;
+  $('dr').classList.add('on');$('ef').focus();
+  $('x').onclick=close;
+  $('sv').onclick=()=>{
+    const f=$('ef').value.trim();if(!f){$('ef').focus();toast('Firma adı gerekli');return}
+    const [y,m,dd]=$('ed').value.split('-').map(Number);
+    Object.assign(v,{f,u:$('eu').value.trim(),t:Math.max(0,+$('et').value||0),p:$('ep').value,s:+$('es').value,due:new Date(y,m-1,dd).getTime()});
+    v.log.push(new Date().toLocaleString('tr-TR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+(isNew?'Teklif oluşturuldu':'Güncellendi: '+ST[v.s]));
+    if(isNew)rows.unshift(v);save();render();close();toast('Kaydedildi');
+  };
+  if($('nx'))$('nx').onclick=()=>{v.s++;v.log.push(new Date().toLocaleString('tr-TR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+ST[v.s]);save();render();close();toast(ST[v.s])};
+}
+function close(){$('dr').classList.remove('on')}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-id]');if(el)openRec(+el.dataset.id)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Enter'&&e.target.classList.contains('card'))openRec(+e.target.dataset.id)});
+$('dr').addEventListener('click',e=>{if(e.target.id==='dr')close()});
+$('add').onclick=()=>openRec(-1);
+$('q').oninput=render;$('fs').onchange=render;
+render();
+}
+</script>
+</body>
+</html>
