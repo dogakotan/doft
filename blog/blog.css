@@ -71,3 +71,6 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .crumbs .lang-link{margin-left:auto;border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px;color:var(--ink);font-weight:700;font-size:13px}
 .crumbs .lang-link:hover{background:var(--ink);color:var(--bg)}
 .nav-links .lang-switch{font-weight:700}
+.igbox{display:flex;gap:16px;align-items:center;margin:0 0 28px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.igbox img{width:80px;height:100px;object-fit:cover;border-radius:10px;flex-shrink:0}
+.igbox p{margin:0;font-size:15px;color:var(--ink-2)}
