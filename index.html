@@ -249,6 +249,15 @@
   .work-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
   .work-head .sub{margin-bottom:0}
   .pill{display:inline-block;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1.5px dashed var(--ink-3);color:var(--ink-2)}
+  .refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+  .ref{display:flex;gap:24px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px}
+  .ref-mark{width:72px;height:72px;border-radius:18px;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;gap:6px;font-family:Georgia,serif;font-size:36px;flex-shrink:0}
+  .ref-mark i{width:2px;height:34px;background:var(--accent)}
+  .ref h3{font-size:22px;letter-spacing:-.02em;margin-bottom:12px}
+  .ref ul{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px;color:var(--ink-2);font-size:15.5px;line-height:1.5}
+  .ref li{position:relative;padding-left:18px}
+  .ref li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  @media (max-width:600px){.ref{flex-direction:column;padding:24px}}
   .works{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .work{cursor:default}
   .work .frame{border-radius:24px;aspect-ratio:4/5;position:relative;overflow:hidden;padding:26px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .5s var(--ease)}
@@ -481,6 +490,7 @@
     <nav class="nav-links">
       <a class="l" href="#hakkimizda" data-i18n="nav1">Hakkımızda</a>
       <a class="l" href="#hizmetler" data-i18n="nav2">Hizmetler</a>
+      <a class="l" href="#referanslar" data-i18n="nav5">Referanslar</a>
       <a class="l" href="#paketler" data-i18n="nav4">Paketler</a>
       <a class="l" href="blog/index.html" data-href-en="blog/en/index.html" data-i18n="nav3">Blog</a>
       <div class="lang" role="group" aria-label="Dil">
@@ -609,6 +619,29 @@
   </section>
 
   <!-- PROCESS -->
+  <!-- REFERENCES -->
+  <section id="referanslar" style="padding-top:20px">
+    <div class="wrap">
+      <p class="kicker rv" data-i18n="rk">Referanslar</p>
+      <h2 class="rv d1" data-i18n="rh2">Birlikte çalıştığımız işletmeler.</h2>
+      <p class="sub rv d2" data-i18n="rsub">Gerçekleştirdiğimiz çalışmalar ve yayında olan siteler.</p>
+      <div class="refs rv d2">
+        <article class="ref">
+          <div class="ref-mark" aria-hidden="true"><span>D</span><i></i></div>
+          <div class="ref-body">
+            <h3>Doğa Doğan Mali Müşavirlik</h3>
+            <ul>
+              <li data-i18n="rl1">Web sitesinin tasarımı ve yayına alınması (Türkçe ve İngilizce)</li>
+              <li data-i18n="rl2">Alan adı ve kurumsal e-posta adresinin kurulumu</li>
+              <li data-i18n="rl3">E-posta kimlik doğrulaması ve yayın altyapısının hazırlanması</li>
+            </ul>
+            <a class="btn btn-dark btn-sm" href="https://www.dogadogan.com.tr" target="_blank" rel="noopener"><span data-i18n="rvisit">Siteyi ziyaret edin</span> <span class="arr">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section id="nasil" style="padding-top:20px">
     <div class="wrap">
       <p class="kicker rv" data-i18n="k5">Nasıl çalışıyoruz</p>
@@ -823,7 +856,7 @@
   }
 
   // i18n
-  const en={igs:"latest posts",igf:"Follow",bh2a:"Articles that",bh2b:"actually help.",bsub:"Plain, practical guides on social media, Google and your website (in Turkish).",ball:"All articles",st1:"posts",st2:"followers",st3:"following",nav1:"About",nav2:"Services",nav3:"Blog",nav4:"Pricing",navcta:"Contact",
+  const en={nav5:"References",rk:"References",rh2:"Businesses we work with.",rsub:"The work we have delivered and the sites that are live.",rl1:"Website design and launch (Turkish and English)",rl2:"Domain and business email address setup",rl3:"Email authentication and hosting setup",rvisit:"Visit the website",igs:"latest posts",igf:"Follow",bh2a:"Articles that",bh2b:"actually help.",bsub:"Plain, practical guides on social media, Google and your website (in Turkish).",ball:"All articles",st1:"posts",st2:"followers",st3:"following",nav1:"About",nav2:"Services",nav3:"Blog",nav4:"Pricing",navcta:"Contact",
     eyebrow:"Izmir · digital support for businesses",h1a:"we make",r0:"businesses",r1:"cafés",r2:"clinics",r3:"companies",h1b:"work smarter.",
     lead:"You focus on your business, and we bring you smart digital solutions, from your social media to your website.",
     cta1:"Get a free audit",cta2:"See our services",heronote:"A 5-page audit. Free, no strings attached.",fc1:"New post is live",fc2:"New message: \"Can I get a quote?\"",
