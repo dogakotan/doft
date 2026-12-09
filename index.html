@@ -249,15 +249,19 @@
   .work-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
   .work-head .sub{margin-bottom:0}
   .pill{display:inline-block;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1.5px dashed var(--ink-3);color:var(--ink-2)}
-  .refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
-  .ref{display:flex;gap:24px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px}
-  .ref-mark{width:72px;height:72px;border-radius:18px;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;gap:6px;font-family:Georgia,serif;font-size:36px;flex-shrink:0}
-  .ref-mark i{width:2px;height:34px;background:var(--accent)}
-  .ref h3{font-size:22px;letter-spacing:-.02em;margin-bottom:12px}
-  .ref ul{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px;color:var(--ink-2);font-size:15.5px;line-height:1.5}
-  .ref li{position:relative;padding-left:18px}
-  .ref li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
-  @media (max-width:600px){.ref{flex-direction:column;padding:24px}}
+  .refstrip{margin-top:28px}
+  .refstrip-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;font-size:16px;color:var(--ink-2)}
+  .refstrip-head strong{color:var(--ink)}
+  .refstrip-head a{font-weight:700;font-size:15px}
+  .refrow{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .refrow-track{display:flex;gap:16px;width:max-content;animation:scroll 40s linear infinite}
+  .refrow:hover .refrow-track{animation-play-state:paused}
+  .rchip{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #D9DCE2;padding:14px 26px 14px 18px;text-decoration:none;color:#14285F;flex-shrink:0;transition:transform .3s var(--ease)}
+  .rchip:hover{transform:translateY(-3px)}
+  .rchip .rm{display:inline-flex;align-items:center;gap:6px;font-family:"Source Serif 4",Georgia,serif;font-size:34px;line-height:1}
+  .rchip .rm i{width:1.5px;height:30px;background:#14285F}
+  .rchip b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:19px;font-weight:500}
+  .rchip small{display:block;font-family:system-ui,sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#5A6272;margin-top:3px}
   .works{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .work{cursor:default}
   .work .frame{border-radius:24px;aspect-ratio:4/5;position:relative;overflow:hidden;padding:26px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .5s var(--ease)}
@@ -490,7 +494,7 @@
     <nav class="nav-links">
       <a class="l" href="#hakkimizda" data-i18n="nav1">Hakkımızda</a>
       <a class="l" href="#hizmetler" data-i18n="nav2">Hizmetler</a>
-      <a class="l" href="#referanslar" data-i18n="nav5">Referanslar</a>
+      <a class="l" href="referanslar.html" data-href-en="en/referanslar.html" data-i18n="nav5">Referanslar</a>
       <a class="l" href="#paketler" data-i18n="nav4">Paketler</a>
       <a class="l" href="blog/index.html" data-href-en="blog/en/index.html" data-i18n="nav3">Blog</a>
       <div class="lang" role="group" aria-label="Dil">
@@ -526,10 +530,10 @@
         <div class="screen">
           <div class="ig-top">
             <div class="ig-av"><span>doft<b>.</b></span></div>
-            <div class="ig-stats"><div><strong id="pc">5</strong><span data-i18n="st1">gönderi</span></div></div>
+            <div class="ig-stats"><div><strong id="pc">14</strong><span data-i18n="st1">gönderi</span></div><div><strong id="fol">0</strong><span data-i18n="st2">takipçi</span></div><div><strong>0</strong><span data-i18n="st3">takip</span></div></div>
           </div>
-          <div class="ig-bio"><strong>Doft Studio</strong><br>we make businesses work smarter.<br>Sosyal medya · İçerik · Web<br>📍 İzmir · Ücretsiz analiz için DM ↓</div>
-          <div class="ig-feed" aria-label="Instagram: @wearedoft"><div class="ig-grid" id="grid"></div></div>
+          <div class="ig-bio"><strong>Doft Studio</strong><br><span style="color:var(--ink-3)">Dijital ajans</span><br>we make businesses work smarter.<br>Sosyal medya · İçerik · Web<br>📍 İzmir · 🔗 wearedoft.com</div>
+          <a class="ig-feed" href="https://instagram.com/wearedoft" target="_blank" rel="noopener" aria-label="Instagram: @wearedoft"><div class="ig-grid" id="grid"></div></a>
         </div>
       </div>
       <div class="float-card fc1"><span class="ic">♥</span><span data-i18n="fc1">Yeni gönderi yayında</span></div>
@@ -559,7 +563,7 @@
       </div>
       <div class="av-post">
         <div class="av-post-h"><span class="av-ava">d.</span><span class="av-lines"><b></b><b></b></span></div>
-        <img src="img/ig/gun-04.webp" alt="" loading="lazy">
+        <img src="img/ig/gun-07.webp" alt="" loading="lazy">
         <div class="av-post-f"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 21s-7.5-4.6-9.5-9.1C1 8.4 3.4 5 6.8 5c2 0 3.6 1.1 5.2 3 1.6-1.9 3.2-3 5.2-3C20.6 5 23 8.4 21.5 11.9 19.5 16.4 12 21 12 21z" fill="#E4405F"/></svg><b></b></div>
       </div>
       <div class="av-chip av-chart"><svg viewBox="0 0 64 36" width="64" height="36"><rect x="2" y="22" width="9" height="12" rx="2"/><rect x="15" y="16" width="9" height="18" rx="2"/><rect x="28" y="19" width="9" height="15" rx="2"/><rect x="41" y="9" width="9" height="25" rx="2"/><rect x="54" y="2" width="9" height="32" rx="2" class="y"/></svg><span data-i18n="av1">Aylık rapor</span></div>
@@ -619,29 +623,6 @@
   </section>
 
   <!-- PROCESS -->
-  <!-- REFERENCES -->
-  <section id="referanslar" style="padding-top:20px">
-    <div class="wrap">
-      <p class="kicker rv" data-i18n="rk">Referanslar</p>
-      <h2 class="rv d1" data-i18n="rh2">Birlikte çalıştığımız işletmeler.</h2>
-      <p class="sub rv d2" data-i18n="rsub">Gerçekleştirdiğimiz çalışmalar ve yayında olan siteler.</p>
-      <div class="refs rv d2">
-        <article class="ref">
-          <div class="ref-mark" aria-hidden="true"><span>D</span><i></i></div>
-          <div class="ref-body">
-            <h3>Doğa Doğan Mali Müşavirlik</h3>
-            <ul>
-              <li data-i18n="rl1">Web sitesinin tasarımı ve yayına alınması (Türkçe ve İngilizce)</li>
-              <li data-i18n="rl2">Alan adı ve kurumsal e-posta adresinin kurulumu</li>
-              <li data-i18n="rl3">E-posta kimlik doğrulaması ve yayın altyapısının hazırlanması</li>
-            </ul>
-            <a class="btn btn-dark btn-sm" href="https://www.dogadogan.com.tr" target="_blank" rel="noopener"><span data-i18n="rvisit">Siteyi ziyaret edin</span> <span class="arr">↗</span></a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <section id="nasil" style="padding-top:20px">
     <div class="wrap">
       <p class="kicker rv" data-i18n="k5">Nasıl çalışıyoruz</p>
@@ -775,6 +756,10 @@
       </div>
       <div class="ig-row" aria-label="Instagram: @wearedoft"><div class="ig-row-track" id="igRow"></div></div>
     </div>
+    <div class="wrap refstrip rv" id="referanslar">
+      <div class="refstrip-head"><span><strong data-i18n="rk">Referanslar</strong></span><a href="referanslar.html" data-href-en="en/referanslar.html"><span data-i18n="rall">Tümünü gör</span> →</a></div>
+      <div class="refrow"><div class="refrow-track"><a class="rchip" href="referanslar.html" data-href-en="en/referanslar.html"><span class="rm">D<i></i></span><span><b>Doğa Doğan</b><small>Mali Müşavirlik</small></span></a><a class="rchip" href="referanslar.html" data-href-en="en/referanslar.html"><span class="rm">D<i></i></span><span><b>Doğa Doğan</b><small>Mali Müşavirlik</small></span></a><a class="rchip" href="referanslar.html" data-href-en="en/referanslar.html"><span class="rm">D<i></i></span><span><b>Doğa Doğan</b><small>Mali Müşavirlik</small></span></a><a class="rchip" href="referanslar.html" data-href-en="en/referanslar.html"><span class="rm">D<i></i></span><span><b>Doğa Doğan</b><small>Mali Müşavirlik</small></span></a><a class="rchip" href="referanslar.html" data-href-en="en/referanslar.html"><span class="rm">D<i></i></span><span><b>Doğa Doğan</b><small>Mali Müşavirlik</small></span></a><a class="rchip" href="referanslar.html" data-href-en="en/referanslar.html"><span class="rm">D<i></i></span><span><b>Doğa Doğan</b><small>Mali Müşavirlik</small></span></a></div></div>
+    </div>
   </section>
 <footer>
   <div class="wrap">
@@ -816,16 +801,18 @@
     setTimeout(()=>cur.classList.remove('out'),650);},2200);
 
   // phone grid
-  // Instagram feed: gerçek yayınlanmış paylaşımlar, en yeni üstte. tools/gen_blog.py (IG_FEED) otomatik günceller; elle düzenlemeyin.
-  /*IG_FEED_START*/const IG_POSTS=[{"src": "img/ig/gun-04.webp", "href": "blog/ucretsiz-web-sitesi-secim-rehberi.html", "en": "blog/en/which-free-website-tool-should-you-choose.html", "alt": "Web siten yoksa bahanen de kalmadı"}, {"src": "img/ig/tanitim.webp", "href": "https://instagram.com/wearedoft", "en": "https://instagram.com/wearedoft", "alt": "Siz işinize odaklanın, gerisi bizde"}, {"src": "img/ig/gun-03.webp", "href": "blog/yapay-zeka-ile-instagram-post-fikri.html", "en": "blog/en/ai-prompts-for-instagram-post-ideas.html", "alt": "Ne paylaşacağını bilmiyorsan bunu kaydet"}, {"src": "img/ig/gun-02.webp", "href": "blog/instagram-profili-nasil-duzenlenir.html", "en": "blog/en/how-to-set-up-instagram-business-profile.html", "alt": "10 dakikada profesyonel profil"}, {"src": "img/ig/gun-01.webp", "href": "blog/instagram-profili-3-saniye-testi.html", "en": "blog/en/does-your-instagram-profile-pass-the-3-second-test.html", "alt": "Profilin müşteri kaçırıyor olabilir"}];/*IG_FEED_END*/
+  // Gerçek takipçi sayısını buraya yazın (hesap açılınca)
+  const FOLLOWERS=0;
+  // Instagram feed: replace IG_POSTS with real post images when the account goes live (img/ig/*.webp)
+  const IG_POSTS=Array.from({length:14},(_,i)=>'img/ig/gun-'+String(i+1).padStart(2,'0')+'.webp');
   const g=$('#grid');
-  const isEn=document.documentElement.lang==='en';
-  const mk=(p,cls)=>{const a=document.createElement('a');a.href=isEn?p.en:p.href;a.dataset.hrefEn=p.en;a.dataset.hrefTr=p.href;if(/^http/.test(p.href)){a.target='_blank';a.rel='noopener';}a.setAttribute('aria-label',p.alt);return a;};
+  const list=IG_POSTS.slice();while(list.length%3) list.push(IG_POSTS[list.length%IG_POSTS.length]);
   $('#pc').textContent=IG_POSTS.length;
-  IG_POSTS.forEach((p,i)=>{const d=mk(p);d.className='tile img';d.style.backgroundImage='url('+p.src+')';d.style.animationDelay=(0.5+Math.min(i,8)*0.1)+'s';g.appendChild(d);});
+  list.concat(list).forEach((src,i)=>{const d=document.createElement('div');d.className='tile img';d.style.backgroundImage='url('+src+')';d.style.animationDelay=(0.5+Math.min(i,8)*0.1)+'s';g.appendChild(d);});
   if(reduce) g.style.animation='none';
-  const row=$('#igRow');IG_POSTS.forEach((p,i)=>{const a=mk(p);const im=document.createElement('img');im.src=p.src;im.alt=p.alt;im.loading='lazy';im.width=200;im.height=250;im.draggable=false;a.appendChild(im);row.appendChild(a);});
+  const row=$('#igRow');IG_POSTS.forEach((src,i)=>{const a=document.createElement('a');a.href='https://instagram.com/wearedoft';a.target='_blank';a.rel='noopener';const im=document.createElement('img');im.src=src;im.alt='doft. Instagram gönderisi '+(i+1);im.loading='lazy';im.width=200;im.height=250;im.draggable=false;a.appendChild(im);row.appendChild(a);});
   // strip: drifts on its own, and the visitor can also swipe, drag or use the arrows
+  [...row.children].forEach(a=>{const c=a.cloneNode(true);c.setAttribute('aria-hidden','true');c.tabIndex=-1;row.appendChild(c);});
   const rowWrap=row.parentElement;let down=false,sx=0,sl=0,moved=false;
   rowWrap.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=rowWrap.scrollLeft;rowWrap.classList.add('drag');});
   addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>4)moved=true;rowWrap.scrollLeft=sl-dx;});
@@ -846,7 +833,12 @@
     if(half>0){if(pos>=half)pos-=half;if(pos<0)pos+=half;}
     if(Math.abs(rowWrap.scrollLeft-pos)>.5||pos<1) rowWrap.scrollLeft=pos;
     requestAnimationFrame(drift);};
-  // (otomatik kayma kapalı: yalnızca gerçek paylaşımlar gösteriliyor)
+  requestAnimationFrame(drift);
+  // follower counter
+  const fol=$('#fol');let n=0;const target=FOLLOWERS;
+  const tick=()=>{n=Math.min(target,n+Math.ceil((target-n)/12));fol.textContent=n>=1000?(n/1000).toFixed(1).replace('.',',')+'K':n;if(n<target)requestAnimationFrame(tick);};
+  setTimeout(()=>{if(reduce){n=target-1;}tick();},900);
+
   // phone tilt
   const pw=$('#phoneWrap'),ph=$('#phone');
   if(!reduce && matchMedia('(hover:hover)').matches){
@@ -856,7 +848,7 @@
   }
 
   // i18n
-  const en={nav5:"References",rk:"References",rh2:"Businesses we work with.",rsub:"The work we have delivered and the sites that are live.",rl1:"Website design and launch (Turkish and English)",rl2:"Domain and business email address setup",rl3:"Email authentication and hosting setup",rvisit:"Visit the website",igs:"latest posts",igf:"Follow",bh2a:"Articles that",bh2b:"actually help.",bsub:"Plain, practical guides on social media, Google and your website (in Turkish).",ball:"All articles",st1:"posts",st2:"followers",st3:"following",nav1:"About",nav2:"Services",nav3:"Blog",nav4:"Pricing",navcta:"Contact",
+  const en={nav5:"References",rk:"References",rall:"See all",igs:"latest posts",igf:"Follow",bh2a:"Articles that",bh2b:"actually help.",bsub:"Plain, practical guides on social media, Google and your website (in Turkish).",ball:"All articles",st1:"posts",st2:"followers",st3:"following",nav1:"About",nav2:"Services",nav3:"Blog",nav4:"Pricing",navcta:"Contact",
     eyebrow:"Izmir · digital support for businesses",h1a:"we make",r0:"businesses",r1:"cafés",r2:"clinics",r3:"companies",h1b:"work smarter.",
     lead:"You focus on your business, and we bring you smart digital solutions, from your social media to your website.",
     cta1:"Get a free audit",cta2:"See our services",heronote:"A 5-page audit. Free, no strings attached.",fc1:"New post is live",fc2:"New message: \"Can I get a quote?\"",

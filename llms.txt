@@ -25,6 +25,10 @@
 - [Google İşletme Profili nasıl açılır? Adım adım rehber](https://wearedoft.com/blog/google-isletme-profili-nasil-acilir): Google Haritalar ve aramada çıkmak için ücretsiz Google İşletme Profili nasıl açılır, nasıl doğrulanır ve nasıl güçlendirilir? Küçük işletmeler için adım adım anlatım.
 - [Sosyal medya yönetimi fiyatları neye göre belirlenir?](https://wearedoft.com/blog/sosyal-medya-yonetimi-fiyatlari): Sosyal medya yönetimi ücretini belirleyen kalemler: paylaşım sayısı, içerik türü, çekim, reklam yönetimi ve sözleşme süresi. Teklif alırken nelere dikkat etmelisiniz?
 
+## Referanslar
+- [Referanslar](https://wearedoft.com/referanslar): Doğa Doğan Mali Müşavirlik için web sitesi, alan adı ve e-posta kurulumu.
+- [References](https://wearedoft.com/en/referanslar)
+
 ## Blog (English)
 - [Does your Instagram profile pass the 3-second test?](https://wearedoft.com/blog/en/does-your-instagram-profile-pass-the-3-second-test): A first-time visitor decides in 3 seconds. How to audit your profile through a visitor's eyes: bio, highlights and link.
 - [No website yet? Which free tool should you choose?](https://wearedoft.com/blog/en/which-free-website-tool-should-you-choose): A decision guide for choosing between Google Business Profile, Canva Sites and Carrd: which business should pick which tool, and when to move to a real website.
