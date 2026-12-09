@@ -526,9 +526,9 @@
         <div class="screen">
           <div class="ig-top">
             <div class="ig-av"><span>doft<b>.</b></span></div>
-            <div class="ig-stats"><div><strong id="pc">5</strong><span data-i18n="st1">gönderi</span></div></div>
+            <div class="ig-stats"><div><strong id="pc">4</strong><span data-i18n="st1">gönderi</span></div><div><strong>2</strong><span data-i18n="st2">takipçi</span></div><div><strong>0</strong><span data-i18n="st3">takip</span></div></div>
           </div>
-          <div class="ig-bio"><strong>Doft Studio</strong><br>we make businesses work smarter.<br>Sosyal medya · İçerik · Web<br>📍 İzmir · Ücretsiz analiz için DM ↓</div>
+          <div class="ig-bio"><strong>Doft Studio</strong><br>we make businesses work smarter<br><span style="color:#2b4fd6;font-weight:700">🔗 wearedoft.com</span></div>
           <div class="ig-feed" aria-label="Instagram: @wearedoft"><div class="ig-grid" id="grid"></div></div>
         </div>
       </div>
@@ -817,7 +817,7 @@
 
   // phone grid
   // Instagram feed: gerçek yayınlanmış paylaşımlar, en yeni üstte. tools/gen_blog.py (IG_FEED) otomatik günceller; elle düzenlemeyin.
-  /*IG_FEED_START*/const IG_POSTS=[{"src": "img/ig/gun-04.webp", "href": "blog/ucretsiz-web-sitesi-secim-rehberi.html", "en": "blog/en/which-free-website-tool-should-you-choose.html", "alt": "Web siten yoksa bahanen de kalmadı"}, {"src": "img/ig/tanitim.webp", "href": "https://instagram.com/wearedoft", "en": "https://instagram.com/wearedoft", "alt": "Siz işinize odaklanın, gerisi bizde"}, {"src": "img/ig/gun-03.webp", "href": "blog/yapay-zeka-ile-instagram-post-fikri.html", "en": "blog/en/ai-prompts-for-instagram-post-ideas.html", "alt": "Ne paylaşacağını bilmiyorsan bunu kaydet"}, {"src": "img/ig/gun-02.webp", "href": "blog/instagram-profili-nasil-duzenlenir.html", "en": "blog/en/how-to-set-up-instagram-business-profile.html", "alt": "10 dakikada profesyonel profil"}, {"src": "img/ig/gun-01.webp", "href": "blog/instagram-profili-3-saniye-testi.html", "en": "blog/en/does-your-instagram-profile-pass-the-3-second-test.html", "alt": "Profilin müşteri kaçırıyor olabilir"}];/*IG_FEED_END*/
+  /*IG_FEED_START*/const IG_POSTS=[{"src": "img/ig/tanitim.webp", "href": "https://instagram.com/wearedoft", "en": "https://instagram.com/wearedoft", "alt": "Siz işinize odaklanın, gerisi bizde"}, {"src": "img/ig/gun-04.webp", "href": "blog/ucretsiz-web-sitesi-secim-rehberi.html", "en": "blog/en/which-free-website-tool-should-you-choose.html", "alt": "Web siten yoksa bahanen de kalmadı"}, {"src": "img/ig/gun-02.webp", "href": "blog/instagram-profili-nasil-duzenlenir.html", "en": "blog/en/how-to-set-up-instagram-business-profile.html", "alt": "10 dakikada profesyonel profil"}, {"src": "img/ig/gun-01.webp", "href": "blog/instagram-profili-3-saniye-testi.html", "en": "blog/en/does-your-instagram-profile-pass-the-3-second-test.html", "alt": "Profilin müşteri kaçırıyor olabilir"}];/*IG_FEED_END*/
   const g=$('#grid');
   const isEn=document.documentElement.lang==='en';
   const mk=(p,cls)=>{const a=document.createElement('a');a.href=isEn?p.en:p.href;a.dataset.hrefEn=p.en;a.dataset.hrefTr=p.href;if(/^http/.test(p.href)){a.target='_blank';a.rel='noopener';}a.setAttribute('aria-label',p.alt);return a;};
