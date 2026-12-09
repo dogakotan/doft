@@ -87,7 +87,7 @@
   .phone{width:290px;background:var(--ink);border-radius:42px;padding:12px;box-shadow:0 40px 80px -30px rgba(43,43,43,.45);transform:rotate(4deg);animation:float 6s ease-in-out infinite;transition:transform .2s}
   @keyframes float{0%,100%{translate:0 0}50%{translate:0 -14px}}
   .screen{background:var(--bg);border-radius:32px;overflow:hidden;height:560px;position:relative;display:flex;flex-direction:column}
-  .ig-feed{flex:1;overflow:hidden;position:relative;display:block;-webkit-mask-image:linear-gradient(#000 94%,transparent);mask-image:linear-gradient(#000 94%,transparent)}
+  .ig-feed{flex:1;overflow:hidden;position:relative;display:block;-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-image:linear-gradient(#000 85%,transparent)}
   .ig-feed .ig-grid{padding-bottom:2px}
   .ig-feed:hover .ig-grid{animation-play-state:paused}
   @keyframes feed{to{transform:translateY(-50%)}}
@@ -530,10 +530,10 @@
         <div class="screen">
           <div class="ig-top">
             <div class="ig-av"><span>doft<b>.</b></span></div>
-            <div class="ig-stats"><div><strong id="pc">4</strong><span data-i18n="st1">gönderi</span></div><div><strong>2</strong><span data-i18n="st2">takipçi</span></div><div><strong>0</strong><span data-i18n="st3">takip</span></div></div>
+            <div class="ig-stats"><div><strong id="pc">14</strong><span data-i18n="st1">gönderi</span></div><div><strong id="fol">0</strong><span data-i18n="st2">takipçi</span></div><div><strong>0</strong><span data-i18n="st3">takip</span></div></div>
           </div>
-          <div class="ig-bio"><strong>Doft Studio</strong><br>we make businesses work smarter<br><span style="color:#2b4fd6;font-weight:700">🔗 wearedoft.com</span></div>
-          <div class="ig-feed" aria-label="Instagram: @wearedoft"><div class="ig-grid" id="grid"></div></div>
+          <div class="ig-bio"><strong>Doft Studio</strong><br><span style="color:var(--ink-3)">Dijital ajans</span><br>we make businesses work smarter.<br>Sosyal medya · İçerik · Web<br>📍 İzmir · 🔗 wearedoft.com</div>
+          <a class="ig-feed" href="https://instagram.com/wearedoft" target="_blank" rel="noopener" aria-label="Instagram: @wearedoft"><div class="ig-grid" id="grid"></div></a>
         </div>
       </div>
       <div class="float-card fc1"><span class="ic">♥</span><span data-i18n="fc1">Yeni gönderi yayında</span></div>
@@ -563,7 +563,7 @@
       </div>
       <div class="av-post">
         <div class="av-post-h"><span class="av-ava">d.</span><span class="av-lines"><b></b><b></b></span></div>
-        <img src="img/ig/gun-04.webp" alt="" loading="lazy">
+        <img src="img/ig/gun-07.webp" alt="" loading="lazy">
         <div class="av-post-f"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 21s-7.5-4.6-9.5-9.1C1 8.4 3.4 5 6.8 5c2 0 3.6 1.1 5.2 3 1.6-1.9 3.2-3 5.2-3C20.6 5 23 8.4 21.5 11.9 19.5 16.4 12 21 12 21z" fill="#E4405F"/></svg><b></b></div>
       </div>
       <div class="av-chip av-chart"><svg viewBox="0 0 64 36" width="64" height="36"><rect x="2" y="22" width="9" height="12" rx="2"/><rect x="15" y="16" width="9" height="18" rx="2"/><rect x="28" y="19" width="9" height="15" rx="2"/><rect x="41" y="9" width="9" height="25" rx="2"/><rect x="54" y="2" width="9" height="32" rx="2" class="y"/></svg><span data-i18n="av1">Aylık rapor</span></div>
@@ -801,16 +801,18 @@
     setTimeout(()=>cur.classList.remove('out'),650);},2200);
 
   // phone grid
-  // Instagram feed: gerçek yayınlanmış paylaşımlar, en yeni üstte. tools/gen_blog.py (IG_FEED) otomatik günceller; elle düzenlemeyin.
-  /*IG_FEED_START*/const IG_POSTS=[{"src": "img/ig/tanitim.webp", "href": "https://instagram.com/wearedoft", "en": "https://instagram.com/wearedoft", "alt": "Siz işinize odaklanın, gerisi bizde"}, {"src": "img/ig/gun-04.webp", "href": "blog/ucretsiz-web-sitesi-secim-rehberi.html", "en": "blog/en/which-free-website-tool-should-you-choose.html", "alt": "Web siten yoksa bahanen de kalmadı"}, {"src": "img/ig/gun-02.webp", "href": "blog/instagram-profili-nasil-duzenlenir.html", "en": "blog/en/how-to-set-up-instagram-business-profile.html", "alt": "10 dakikada profesyonel profil"}, {"src": "img/ig/gun-01.webp", "href": "blog/instagram-profili-3-saniye-testi.html", "en": "blog/en/does-your-instagram-profile-pass-the-3-second-test.html", "alt": "Profilin müşteri kaçırıyor olabilir"}];/*IG_FEED_END*/
+  // Gerçek takipçi sayısını buraya yazın (hesap açılınca)
+  const FOLLOWERS=0;
+  // Instagram feed: replace IG_POSTS with real post images when the account goes live (img/ig/*.webp)
+  const IG_POSTS=Array.from({length:14},(_,i)=>'img/ig/gun-'+String(i+1).padStart(2,'0')+'.webp');
   const g=$('#grid');
-  const isEn=document.documentElement.lang==='en';
-  const mk=(p,cls)=>{const a=document.createElement('a');a.href=isEn?p.en:p.href;a.dataset.hrefEn=p.en;a.dataset.hrefTr=p.href;if(/^http/.test(p.href)){a.target='_blank';a.rel='noopener';}a.setAttribute('aria-label',p.alt);return a;};
+  const list=IG_POSTS.slice();while(list.length%3) list.push(IG_POSTS[list.length%IG_POSTS.length]);
   $('#pc').textContent=IG_POSTS.length;
-  IG_POSTS.forEach((p,i)=>{const d=mk(p);d.className='tile img';d.style.backgroundImage='url('+p.src+')';d.style.animationDelay=(0.5+Math.min(i,8)*0.1)+'s';g.appendChild(d);});
+  list.concat(list).forEach((src,i)=>{const d=document.createElement('div');d.className='tile img';d.style.backgroundImage='url('+src+')';d.style.animationDelay=(0.5+Math.min(i,8)*0.1)+'s';g.appendChild(d);});
   if(reduce) g.style.animation='none';
-  const row=$('#igRow');IG_POSTS.forEach((p,i)=>{const a=mk(p);const im=document.createElement('img');im.src=p.src;im.alt=p.alt;im.loading='lazy';im.width=200;im.height=250;im.draggable=false;a.appendChild(im);row.appendChild(a);});
+  const row=$('#igRow');IG_POSTS.forEach((src,i)=>{const a=document.createElement('a');a.href='https://instagram.com/wearedoft';a.target='_blank';a.rel='noopener';const im=document.createElement('img');im.src=src;im.alt='doft. Instagram gönderisi '+(i+1);im.loading='lazy';im.width=200;im.height=250;im.draggable=false;a.appendChild(im);row.appendChild(a);});
   // strip: drifts on its own, and the visitor can also swipe, drag or use the arrows
+  [...row.children].forEach(a=>{const c=a.cloneNode(true);c.setAttribute('aria-hidden','true');c.tabIndex=-1;row.appendChild(c);});
   const rowWrap=row.parentElement;let down=false,sx=0,sl=0,moved=false;
   rowWrap.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=rowWrap.scrollLeft;rowWrap.classList.add('drag');});
   addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>4)moved=true;rowWrap.scrollLeft=sl-dx;});
@@ -831,7 +833,12 @@
     if(half>0){if(pos>=half)pos-=half;if(pos<0)pos+=half;}
     if(Math.abs(rowWrap.scrollLeft-pos)>.5||pos<1) rowWrap.scrollLeft=pos;
     requestAnimationFrame(drift);};
-  // (otomatik kayma kapalı: yalnızca gerçek paylaşımlar gösteriliyor)
+  requestAnimationFrame(drift);
+  // follower counter
+  const fol=$('#fol');let n=0;const target=FOLLOWERS;
+  const tick=()=>{n=Math.min(target,n+Math.ceil((target-n)/12));fol.textContent=n>=1000?(n/1000).toFixed(1).replace('.',',')+'K':n;if(n<target)requestAnimationFrame(tick);};
+  setTimeout(()=>{if(reduce){n=target-1;}tick();},900);
+
   // phone tilt
   const pw=$('#phoneWrap'),ph=$('#phone');
   if(!reduce && matchMedia('(hover:hover)').matches){
