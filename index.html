@@ -249,13 +249,16 @@
   .work-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
   .work-head .sub{margin-bottom:0}
   .pill{display:inline-block;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1.5px dashed var(--ink-3);color:var(--ink-2)}
-  .refstrip{margin-top:28px}
-  .refstrip-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;font-size:16px;color:var(--ink-2)}
-  .refstrip-head strong{color:var(--ink)}
+  .refstrip{margin-top:72px;padding-bottom:12px;text-align:center}
+  .refstrip-head{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:22px;font-size:16px;color:var(--ink-2)}
+  .refstrip-head strong{color:var(--ink);font-size:22px;letter-spacing:-.02em}
   .refstrip-head a{font-weight:700;font-size:15px}
-  .refrow{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-  .refrow-track{display:flex;gap:16px;width:max-content;animation:scroll 40s linear infinite}
-  .refrow:hover .refrow-track{animation-play-state:paused}
+  .refrow{display:flex;justify-content:center}
+  .refrow-track{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  /* 3+ referans olunca: .refrow'a class="marq" ve track'e ayni chip'lerin iki kopyasi eklenir (kayan serit) */
+  .refrow.marq{display:block;overflow:hidden}
+  .refrow.marq .refrow-track{width:max-content;flex-wrap:nowrap;justify-content:flex-start;animation:scroll 40s linear infinite}
+  .refrow.marq:hover .refrow-track{animation-play-state:paused}
   .rchip{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #D9DCE2;padding:14px 26px 14px 18px;text-decoration:none;color:#14285F;flex-shrink:0;transition:transform .3s var(--ease)}
   .rchip:hover{transform:translateY(-3px)}
   .rchip .rm{display:inline-flex;align-items:center;gap:6px;font-family:"Source Serif 4",Georgia,serif;font-size:34px;line-height:1}
@@ -757,8 +760,8 @@
       <div class="ig-row" aria-label="Instagram: @wearedoft"><div class="ig-row-track" id="igRow"></div></div>
     </div>
     <div class="wrap refstrip rv" id="referanslar">
-      <div class="refstrip-head"><span><strong data-i18n="rk">Referanslar</strong></span><a href="referanslar.html" data-href-en="en/referanslar.html"><span data-i18n="rall">Tümünü gör</span> →</a></div>
-      <div class="refrow"><div class="refrow-track"><a class="rchip" href="referanslar.html" data-href-en="en/referanslar.html"><span class="rm">D<i></i></span><span><b>Doğa Doğan</b><small>Mali Müşavirlik</small></span></a><a class="rchip" href="referanslar.html" data-href-en="en/referanslar.html"><span class="rm">D<i></i></span><span><b>Doğa Doğan</b><small>Mali Müşavirlik</small></span></a><a class="rchip" href="referanslar.html" data-href-en="en/referanslar.html"><span class="rm">D<i></i></span><span><b>Doğa Doğan</b><small>Mali Müşavirlik</small></span></a><a class="rchip" href="referanslar.html" data-href-en="en/referanslar.html"><span class="rm">D<i></i></span><span><b>Doğa Doğan</b><small>Mali Müşavirlik</small></span></a><a class="rchip" href="referanslar.html" data-href-en="en/referanslar.html"><span class="rm">D<i></i></span><span><b>Doğa Doğan</b><small>Mali Müşavirlik</small></span></a><a class="rchip" href="referanslar.html" data-href-en="en/referanslar.html"><span class="rm">D<i></i></span><span><b>Doğa Doğan</b><small>Mali Müşavirlik</small></span></a></div></div>
+      <div class="refstrip-head"><strong data-i18n="rk">Referanslar</strong><a href="referanslar.html" data-href-en="en/referanslar.html"><span data-i18n="rall">Tümünü gör</span> →</a></div>
+      <div class="refrow"><div class="refrow-track"><a class="rchip" href="referanslar.html" data-href-en="en/referanslar.html"><span class="rm">D<i></i></span><span><b>Doğa Doğan</b><small>Mali Müşavirlik</small></span></a></div></div>
     </div>
   </section>
 <footer>
